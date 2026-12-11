@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Economia e Tecnologia — podcast diário sobre economia do Brasil e do mundo, tecnologia e política, em linguagem simples. Com pedrinhoinho e Alex, todo dia por volta das 8h. Ouça aqui no site ou pelo Spotify.">
+<meta name="description" content="Economia e Tecnologia — podcast diário sobre economia do Brasil e do mundo, tecnologia e política, em linguagem simples. Com Pedro e Alex, todo dia por volta das 8h. Ouça aqui no site ou pelo Spotify.">
 <link rel="icon" href="data:,">
 <title>Economia e Tecnologia — podcast diário</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,7 +106,7 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
       <h1>Economia e Tecnologia</h1>
       <p class="lede">O jornal da manhã para quem quer entender o que mexe com o bolso e com o futuro: economia do Brasil e do mundo, tecnologia — de chips da Nvidia, AMD e Intel às novas inteligências artificiais — e política, com foco no Brasil e em São Paulo.</p>
       <div class="meta-row">
-        <span class="chip">Com <strong>pedrinhoinho</strong> e <strong>Alex</strong></span>
+        <span class="chip">Com <strong>Pedro</strong> e <strong>Alex</strong></span>
         <span class="chip">Cerca de <strong>1 hora</strong> por episódio</span>
         <span class="chip">Em <strong>linguagem simples</strong>, sem economês</span>
       </div>
@@ -170,7 +170,7 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
   </section>
 
   <footer>
-    <p><strong>Economia e Tecnologia</strong> — com pedrinhoinho e Alex. Episódio novo todo dia, por volta das 8h.</p>
+    <p><strong>Economia e Tecnologia</strong> — com Pedro e Alex. Episódio novo todo dia, por volta das 8h.</p>
   </footer>
 </main>
 
@@ -231,7 +231,7 @@ function render(){
     return '<article class="ep' + (i===0 ? " latest" : "") + '">'
       + '<div class="ep-num">Episódio ' + ep.num + (i===0 ? '<span class="badge">Mais recente</span>' : "") + '</div>'
       + '<h3>' + esc(ep.title) + '</h3>'
-      + '<div class="ep-meta">' + esc(ep.date) + ' · ' + esc(ep.duration) + ' · com pedrinhoinho e Alex</div>'
+      + '<div class="ep-meta">' + esc(ep.date) + ' · ' + esc(ep.duration) + ' · com Pedro e Alex</div>'
       + (topics ? '<ul class="topics">' + topics + '</ul>' : "")
       + '<div class="spotify-embed">'
       + '<iframe title="Player do Spotify — episódio ' + ep.num + ': ' + esc(ep.title) + '"'
