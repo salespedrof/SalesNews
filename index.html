@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Economia e Tecnologia — podcast diário sobre economia do Brasil e do mundo, tecnologia e política, em linguagem simples. Com pedrinhoinho e Alex, todo dia por volta das 8h. Ouça pelo Spotify.">
+<meta name="description" content="Economia e Tecnologia — podcast diário sobre economia do Brasil e do mundo, tecnologia e política, em linguagem simples. Com pedrinhoinho e Alex, todo dia por volta das 8h. Ouça aqui no site ou pelo Spotify.">
 <link rel="icon" href="data:,">
 <title>Economia e Tecnologia — podcast diário</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;padding-bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 a{color:var(--teal)}
 button{font:inherit;cursor:pointer;min-height:44px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -54,7 +54,7 @@ h2{font-family:Newsreader,Georgia,serif;font-size:clamp(1.7rem,4vw,2.3rem);margi
 /* episodes */
 .ep{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:0 4px 18px rgba(11,36,54,.06)}
 .ep.latest{border-color:var(--amber);box-shadow:var(--shadow)}
-.ep.in-player{outline:2px solid var(--spotify);outline-offset:2px}
+.ep.in-player{outline:2px solid var(--amber);outline-offset:2px}
 .ep-num{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink)}
 .ep h3{font-family:Newsreader,Georgia,serif;font-size:1.45rem;line-height:1.22;margin:3px 0 6px}
 .ep-meta{color:var(--muted);font-size:.92rem}
@@ -63,12 +63,13 @@ h2{font-family:Newsreader,Georgia,serif;font-size:clamp(1.7rem,4vw,2.3rem);margi
 .topics li{padding-left:22px;position:relative;color:var(--ink)}
 .topics li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
 .topics b{font-weight:700}
-/* player embutido do Spotify dentro de cada cartão */
-.spotify-embed{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:18px;background:#121212}
-.ep-foot{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ep-foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.play-btn{background:#f0a83c;color:#231400;border:1px solid #f0a83c;border-radius:999px;padding:11px 22px;font-weight:800;display:inline-flex;align-items:center;gap:9px;min-height:48px}
+.play-btn:hover{background:#f6ba5e}
+.play-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#f6c274}
+@media (prefers-color-scheme:dark){.play-btn[aria-pressed="true"]{background:#f6c274;border-color:#f6c274;color:#231400}}
 .link-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .link-btn:hover{border-color:var(--amber)}
-.link-btn[aria-pressed="true"]{background:var(--spotify);border-color:var(--spotify);color:var(--spotify-ink)}
 .link-btn.spotify-link{border-color:var(--spotify);color:inherit}
 .link-btn.spotify-link:hover{background:var(--spotify);color:var(--spotify-ink)}
 .empty{display:none;text-align:center;color:var(--muted);padding:36px 0}
@@ -88,25 +89,42 @@ h2{font-family:Newsreader,Georgia,serif;font-size:clamp(1.7rem,4vw,2.3rem);margi
 .spotify-box p{margin:0;max-width:34rem;color:var(--hero-muted)}
 .spotify-box strong{color:var(--hero-ink);display:block;font-size:1.1rem;margin-bottom:4px}
 footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);margin-top:44px}
-/* player fixo da base: Spotify do episódio escolhido */
+/* player fixo da base: áudio próprio do site (MP3 público no GitHub) */
 .player{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:var(--hero-ink);z-index:50;box-shadow:0 -10px 34px rgba(0,0,0,.35);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.player-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr) auto;gap:16px;align-items:center}
+.player-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:grid;grid-template-columns:minmax(170px,280px) minmax(0,1fr) auto;gap:18px;align-items:center}
 .p-info{min-width:0}
 .p-label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f6c274}
 .p-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-status{font-size:.86rem;color:var(--hero-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-embed{display:block;width:100%;height:80px;border:0;border-radius:12px;background:#121212}
+.p-main{min-width:0;display:flex;align-items:center;gap:16px}
+.p-controls{display:flex;align-items:center;gap:8px;flex:none}
+.p-skip{background:rgba(255,255,255,.07);color:var(--hero-ink);border:1px solid #3a5f76;border-radius:999px;min-width:52px;padding:8px 10px;font-weight:700;font-size:.9rem}
+.p-skip:hover{border-color:#f0a83c;color:#f6c274}
+.p-play{width:56px;height:56px;flex:none;border-radius:50%;border:0;background:#f0a83c;color:#231400;font-size:1.25rem;font-weight:800;display:grid;place-items:center}
+.p-play:hover{background:#f6ba5e}
+.p-progress-wrap{flex:1;min-width:0}
+/* barra clara e grossa, fácil de ver e de arrastar */
+.p-progress{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;border-radius:999px;background:#d7e6ee;cursor:pointer;margin:0}
+.p-progress::-webkit-slider-runnable-track{height:18px;border-radius:999px;background:transparent}
+.p-progress::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-4px;border-radius:50%;background:#fff;border:4px solid #d98a1f;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.p-progress::-moz-range-track{height:18px;border-radius:999px;background:transparent}
+.p-progress::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #d98a1f;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.p-progress:focus-visible{outline:3px solid #f6c274;outline-offset:3px}
+.p-times{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:.88rem;color:var(--hero-muted);font-variant-numeric:tabular-nums}
+.p-times b{color:var(--hero-ink);font-weight:700}
 .p-open{white-space:nowrap}
 @media (max-width:760px){
   .hero-inner{grid-template-columns:1fr;gap:26px;padding-top:32px;padding-bottom:36px}
   .cover{max-width:250px}
   .grid,.steps{grid-template-columns:1fr}
   .ep{padding:20px}
-  body{padding-bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .player-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info open" "embed embed";gap:8px 12px;padding:10px 16px}
+  body{padding-bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .player-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info open" "main main";gap:10px 12px;padding:12px 16px}
   .p-info{grid-area:info}
-  .p-open{grid-area:open;padding:10px 16px}
-  .p-embed{grid-area:embed}
+  .p-open{grid-area:open;padding:10px 14px;font-size:.9rem}
+  .p-main{grid-area:main;flex-direction:column;align-items:stretch;gap:10px}
+  .p-controls{justify-content:center}
+  .p-times{justify-content:space-between;gap:4px 10px;font-size:.84rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -137,7 +155,7 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
 
   <section id="episodios">
     <h2>Episódios</h2>
-    <p class="sub">Do mais recente para o mais antigo, com o player do Spotify em cada episódio — é só apertar o play. Um episódio novo todo dia, por volta das 8h.</p>
+    <p class="sub">Do mais recente para o mais antigo. Aperte o play e ouça aqui mesmo, no player do site, sem precisar de conta. Um episódio novo todo dia, por volta das 8h.</p>
     <div class="search">
       <input id="search" type="search" placeholder="Buscar por tema: dólar, Nvidia, Selic, São Paulo…" aria-label="Buscar episódios por tema">
     </div>
@@ -173,7 +191,7 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
     <div class="steps">
       <div class="step"><h3>Abra o programa no Spotify</h3><p>Use o botão abaixo para abrir o Economia e Tecnologia no Spotify.</p></div>
       <div class="step"><h3>Siga o programa</h3><p>Na página do programa, toque em “Seguir” para ele ficar na sua biblioteca.</p></div>
-      <div class="step"><h3>Pronto</h3><p>Todo dia, por volta das 8h, o episódio novo aparece no Spotify — e você também pode ouvir aqui no site, pelo player de cada episódio.</p></div>
+      <div class="step"><h3>Pronto</h3><p>Todo dia, por volta das 8h, o episódio novo aparece no Spotify — e você também pode ouvir aqui no site, pelo player na parte de baixo da página.</p></div>
     </div>
     <div class="spotify-box">
       <p><strong>Economia e Tecnologia no Spotify</strong>Todos os episódios estão lá: siga o programa e ouça onde estiver, no celular ou no computador.</p>
@@ -189,25 +207,42 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
   </footer>
 </main>
 
-<div class="player" aria-label="Player do Spotify do episódio escolhido">
+<div class="player" aria-label="Player de áudio do episódio escolhido">
   <div class="player-inner">
     <div class="p-info">
-      <div class="p-label">No player abaixo · Spotify</div>
+      <div class="p-label">Tocando no site</div>
       <div class="p-title" id="pTitle">Episódio 3 — Dólar a R$ 5,78, o tombo dos chips e o pacote fiscal aprovado</div>
-      <div class="p-status" id="pStatus">11 de dezembro de 2026 · 61 min 30 s</div>
+      <div class="p-status" id="pStatus">11 de dezembro de 2026 · pronto para ouvir</div>
     </div>
-    <iframe class="p-embed" id="pEmbed" title="Player do Spotify — episódio 3: Dólar a R$ 5,78, o tombo dos chips e o pacote fiscal aprovado"
-      src="https://open.spotify.com/embed/episode/5uLjVDgYC1SNDbyjkwyz7k"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    <a class="btn btn-spotify p-open" id="pOpen" href="https://open.spotify.com/episode/5uLjVDgYC1SNDbyjkwyz7k" target="_blank" rel="noopener">Abrir no Spotify</a>
+    <div class="p-main">
+      <div class="p-controls">
+        <button class="p-skip" id="pBack" type="button" aria-label="Voltar 15 segundos">−15s</button>
+        <button class="p-play" id="pPlay" type="button" aria-label="Ouvir o episódio 3">▶</button>
+        <button class="p-skip" id="pFwd" type="button" aria-label="Avançar 15 segundos">+15s</button>
+      </div>
+      <div class="p-progress-wrap">
+        <input class="p-progress" id="pProgress" type="range" min="0" max="3690" step="1" value="0"
+          aria-label="Posição do episódio">
+        <div class="p-times" aria-live="off">
+          <span>Ouvido: <b id="pElapsed">0:00</b></span>
+          <span>Faltam: <b id="pRemaining">−1:01:30</b></span>
+          <span>Total: <b id="pTotal">1:01:30</b></span>
+          <span><b id="pPercent">0%</b> ouvido</span>
+        </div>
+      </div>
+    </div>
+    <a class="btn btn-spotify p-open" href="https://open.spotify.com/show/4uydqNbewC2EWwemSS5P59" target="_blank" rel="noopener">Ouvir no Spotify</a>
   </div>
+  <audio id="audio" preload="none"
+    src="https://github.com/salespedrof/SalesNews/releases/download/episodios-2026-12-11/economia-e-tecnologia-dolar-a-r-578-o-tombo-dos-chips-e-o-pacote-fiscal-aprovado-2026-12-11.mp3"></audio>
 </div>
 
 <script>
 var SHOW_URL = "https://open.spotify.com/show/4uydqNbewC2EWwemSS5P59";
 
-/* Episódios publicados no Spotify: cada cartão carrega o player embutido
-   do Spotify daquele episódio. */
+/* Áudios públicos hospedados no GitHub (release do repositório SalesNews):
+   o play do site toca esses MP3s, sem login. Os botões de ouvir/assinar
+   continuam levando para o programa no Spotify. */
 var episodes = [
   {
     num: 3, date: "11 de dezembro de 2026", duration: "61 min 30 s",
@@ -219,8 +254,8 @@ var episodes = [
       ["Inteligência artificial", "Anthropic adiou pré-treino para janeiro, OpenAI publicou novo benchmark e Google lançou agente Gemini para empresas"],
       ["São Paulo", "emergência por enchentes em Piracicaba e mais nove cidades, com auxílio de até R$ 3 mil por família"]
     ],
-    embed: "https://open.spotify.com/embed/episode/5uLjVDgYC1SNDbyjkwyz7k",
-    spotify: "https://open.spotify.com/episode/5uLjVDgYC1SNDbyjkwyz7k"
+    seconds: 3690,
+    audio: "https://github.com/salespedrof/SalesNews/releases/download/episodios-2026-12-11/economia-e-tecnologia-dolar-a-r-578-o-tombo-dos-chips-e-o-pacote-fiscal-aprovado-2026-12-11.mp3"
   },
   {
     num: 2, date: "10 de dezembro de 2026", duration: "48 min 59 s",
@@ -232,8 +267,8 @@ var episodes = [
       ["IA e hardware", "Anthropic bloqueou o Claude para pesquisas de quebra de criptografia; AMD lançou o EPYC 9006 Venice com até 256 núcleos"],
       ["São Paulo", "PL 928/2026, fundos de pesquisa do Butantan, debate da tarifa zero e 71 projetos aprovados na Câmara"]
     ],
-    embed: "https://open.spotify.com/embed/episode/3W7ZGze0pSGTKtS7CaTLFp",
-    spotify: "https://open.spotify.com/episode/3W7ZGze0pSGTKtS7CaTLFp"
+    seconds: 2939,
+    audio: "https://github.com/salespedrof/SalesNews/releases/download/episodios-2026-12-11/economia-e-tecnologia-os-resultados-da-super-quarta-e-o-pacote-fiscal-aprovado-2026-12-10.mp3"
   },
   {
     num: 1, date: "9 de dezembro de 2026", duration: "5 min 20 s",
@@ -242,8 +277,8 @@ var episodes = [
       ["A estreia do programa", "episódio piloto sobre a Super Quarta de 9 de dezembro, o dia em que o Fed, nos Estados Unidos, e o Copom, no Brasil, decidem os juros"],
       ["Nvidia e chips", "o novo ciclo de chips e o que ele muda para a tecnologia"]
     ],
-    embed: "https://open.spotify.com/embed/episode/1CNnfrRzDsdimWQ5Mc3FeC",
-    spotify: "https://open.spotify.com/episode/1CNnfrRzDsdimWQ5Mc3FeC"
+    seconds: 320,
+    audio: "https://github.com/salespedrof/SalesNews/releases/download/episodios-2026-12-11/economia-e-tecnologia-super-quarta-nvidia-e-o-novo-ciclo-de-chips-2026-12-09.mp3"
   }
 ];
 
@@ -251,9 +286,16 @@ var listEl = document.getElementById("episodeList");
 var emptyEl = document.getElementById("empty");
 var pTitleEl = document.getElementById("pTitle");
 var pStatusEl = document.getElementById("pStatus");
-var pEmbedEl = document.getElementById("pEmbed");
-var pOpenEl = document.getElementById("pOpen");
+var pPlayEl = document.getElementById("pPlay");
+var pProgressEl = document.getElementById("pProgress");
+var pElapsedEl = document.getElementById("pElapsed");
+var pRemainingEl = document.getElementById("pRemaining");
+var pTotalEl = document.getElementById("pTotal");
+var pPercentEl = document.getElementById("pPercent");
+var audioEl = document.getElementById("audio");
 var selectedEpisode = 0; /* episódio no player fixo da base (o mais recente, de início) */
+var loadFailed = false;
+var scrubbing = false;
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 
@@ -269,58 +311,191 @@ function render(filter){
       return "<li><b>" + esc(t[0]) + ":</b> " + esc(t[1]) + "</li>";
     }).join("");
     var inPlayer = (i === selectedEpisode);
+    var playingThis = inPlayer && !audioEl.paused && !audioEl.ended;
     html += '<article class="ep' + (i===0 ? " latest" : "") + (inPlayer ? " in-player" : "") + '" data-ep="' + i + '">'
       + '<div class="ep-num">Episódio ' + ep.num + (i===0 ? '<span class="badge">Mais recente</span>' : "") + '</div>'
       + '<h3>' + esc(ep.title) + '</h3>'
       + '<div class="ep-meta">' + esc(ep.date) + ' · ' + esc(ep.duration) + ' · com pedrinhoinho e Alex</div>'
       + (topics ? '<ul class="topics">' + topics + '</ul>' : "")
-      + '<iframe class="spotify-embed" title="Player do Spotify — episódio ' + ep.num + ': ' + esc(ep.title) + '"'
-      + ' src="' + ep.embed + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'
       + '<div class="ep-foot">'
-      + '<button class="link-btn" type="button" data-select="' + i + '" aria-pressed="' + inPlayer + '">'
-      + (inPlayer ? "✓ No player abaixo" : "Fixar no player abaixo") + '</button>'
-      + '<a class="link-btn spotify-link" href="' + ep.spotify + '" target="_blank" rel="noopener">Abrir episódio no Spotify</a>'
+      + '<button class="play-btn" type="button" data-play="' + i + '" aria-pressed="' + playingThis + '"'
+      + ' aria-label="' + (playingThis ? "Pausar" : "Ouvir") + ' o episódio ' + ep.num + ' aqui no site">'
+      + (playingThis ? "❚❚ Pausar" : "▶ Ouvir aqui no site") + '</button>'
+      + '<a class="link-btn spotify-link" href="' + SHOW_URL + '" target="_blank" rel="noopener">Ouvir no Spotify</a>'
       + '</div>'
       + '</article>';
   });
   listEl.innerHTML = html;
   emptyEl.style.display = shown ? "none" : "block";
-  var btns = listEl.querySelectorAll("[data-select]");
+  var btns = listEl.querySelectorAll("[data-play]");
   for(var b=0;b<btns.length;b++){
-    btns[b].addEventListener("click", function(){ selectEpisode(parseInt(this.getAttribute("data-select"),10)); });
+    btns[b].addEventListener("click", function(){ toggleEpisode(parseInt(this.getAttribute("data-play"),10)); });
   }
 }
 
-/* Coloca o episódio escolhido no player fixo da base e aponta o botão
-   "Abrir no Spotify" para esse episódio. */
-function selectEpisode(i){
-  selectedEpisode = i;
-  var ep = episodes[i];
-  pTitleEl.textContent = "Episódio " + ep.num + " — " + ep.title;
-  pStatusEl.textContent = ep.date + " · " + ep.duration;
-  if(pEmbedEl.getAttribute("src") !== ep.embed){
-    pEmbedEl.setAttribute("src", ep.embed);
-  }
-  pEmbedEl.title = "Player do Spotify — episódio " + ep.num + ": " + ep.title;
-  pOpenEl.href = ep.spotify;
-  /* atualiza os cartões sem recarregar os players já abertos */
+function fmt(sec){
+  if(!isFinite(sec) || sec < 0) sec = 0;
+  sec = Math.round(sec);
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  var ss = (s<10 ? "0" : "") + s;
+  if(h > 0) return h + ":" + (m<10 ? "0" : "") + m + ":" + ss;
+  return m + ":" + ss;
+}
+
+function totalSeconds(){
+  if(isFinite(audioEl.duration) && audioEl.duration > 0) return audioEl.duration;
+  return episodes[selectedEpisode].seconds;
+}
+
+/* Atualiza a barra clara e grossa e os tempos: ouvido, que falta,
+   duração total e porcentagem. */
+function updateProgress(){
+  var total = totalSeconds();
+  var cur = Math.min(audioEl.currentTime || 0, total);
+  var pct = total > 0 ? (cur/total)*100 : 0;
+  pProgressEl.max = total;
+  if(!scrubbing) pProgressEl.value = cur;
+  pProgressEl.style.background =
+    "linear-gradient(to right,#f0a83c 0%,#f0a83c " + pct + "%,#d7e6ee " + pct + "%,#d7e6ee 100%)";
+  pProgressEl.setAttribute("aria-valuetext",
+    fmt(cur) + " de " + fmt(total) + ", " + Math.round(pct) + "% do episódio");
+  pElapsedEl.textContent = fmt(cur);
+  pRemainingEl.textContent = "−" + fmt(total - cur);
+  pTotalEl.textContent = fmt(total);
+  pPercentEl.textContent = Math.round(pct) + "%";
+}
+
+function setStatus(text){ pStatusEl.textContent = text; }
+
+/* Reflete tocando/pausado no botão do player e nos botões dos cartões. */
+function syncPlayButtons(){
+  var ep = episodes[selectedEpisode];
+  var playing = !audioEl.paused && !audioEl.ended;
+  pPlayEl.textContent = playing ? "❚❚" : "▶";
+  pPlayEl.setAttribute("aria-label",
+    (playing ? "Pausar" : "Ouvir") + " o episódio " + ep.num + ": " + ep.title);
   var cards = listEl.querySelectorAll("[data-ep]");
   for(var c=0;c<cards.length;c++){
     var idx = parseInt(cards[c].getAttribute("data-ep"),10);
-    var active = (idx === i);
+    var active = (idx === selectedEpisode);
     cards[c].classList.toggle("in-player", active);
-    var btn = cards[c].querySelector("[data-select]");
+    var btn = cards[c].querySelector("[data-play]");
     if(btn){
-      btn.setAttribute("aria-pressed", String(active));
-      btn.textContent = active ? "✓ No player abaixo" : "Fixar no player abaixo";
+      var playingThis = active && playing;
+      btn.setAttribute("aria-pressed", String(playingThis));
+      btn.setAttribute("aria-label",
+        (playingThis ? "Pausar" : "Ouvir") + " o episódio " + episodes[idx].num + " aqui no site");
+      btn.textContent = playingThis ? "❚❚ Pausar" : "▶ Ouvir aqui no site";
     }
   }
+}
+
+/* Coloca o episódio escolhido no player fixo da base. */
+function loadEpisode(i, autoplay){
+  selectedEpisode = i;
+  var retry = loadFailed;
+  loadFailed = false;
+  var ep = episodes[i];
+  pTitleEl.textContent = "Episódio " + ep.num + " — " + ep.title;
+  setStatus(ep.date + (autoplay ? " · carregando…" : " · pronto para ouvir"));
+  if(audioEl.getAttribute("src") !== ep.audio || retry){
+    audioEl.setAttribute("src", ep.audio);
+    audioEl.load();
+    try{ audioEl.currentTime = 0; }catch(e){}
+  }
+  updateProgress();
+  syncPlayButtons();
+  if("mediaSession" in navigator && window.MediaMetadata){
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "Episódio " + ep.num + " — " + ep.title,
+      artist: "Economia e Tecnologia · pedrinhoinho e Alex",
+      album: "Economia e Tecnologia"
+    });
+  }
+  if(autoplay) playAudio();
+}
+
+function playAudio(){
+  var p = audioEl.play();
+  if(p && p.catch){
+    p.catch(function(){
+      if(!loadFailed) setStatus(episodes[selectedEpisode].date + " · toque no play para ouvir");
+      syncPlayButtons();
+    });
+  }
+}
+
+/* Play do cartão: troca de episódio tocando, ou pausa/retoma o mesmo. */
+function toggleEpisode(i){
+  if(i !== selectedEpisode){ loadEpisode(i, true); return; }
+  if(audioEl.paused || audioEl.ended){
+    if(loadFailed){ loadEpisode(i, true); return; }
+    if(audioEl.ended) audioEl.currentTime = 0;
+    playAudio();
+  } else {
+    audioEl.pause();
+  }
+}
+
+function skip(delta){
+  var total = totalSeconds();
+  var next = (audioEl.currentTime || 0) + delta;
+  if(next < 0) next = 0;
+  if(next > total) next = total;
+  audioEl.currentTime = next;
+  updateProgress();
+}
+
+pPlayEl.addEventListener("click", function(){ toggleEpisode(selectedEpisode); });
+document.getElementById("pBack").addEventListener("click", function(){ skip(-15); });
+document.getElementById("pFwd").addEventListener("click", function(){ skip(15); });
+pProgressEl.addEventListener("pointerdown", function(){ scrubbing = true; });
+window.addEventListener("pointerup", function(){ scrubbing = false; updateProgress(); });
+window.addEventListener("pointercancel", function(){ scrubbing = false; });
+pProgressEl.addEventListener("input", function(){
+  audioEl.currentTime = parseFloat(this.value) || 0;
+  updateProgress();
+});
+
+audioEl.addEventListener("loadedmetadata", updateProgress);
+audioEl.addEventListener("durationchange", updateProgress);
+audioEl.addEventListener("timeupdate", updateProgress);
+audioEl.addEventListener("play", function(){
+  setStatus(episodes[selectedEpisode].date + " · tocando agora");
+  syncPlayButtons();
+});
+audioEl.addEventListener("pause", function(){
+  if(!audioEl.ended && !loadFailed)
+    setStatus(episodes[selectedEpisode].date + " · pausado");
+  syncPlayButtons();
+});
+audioEl.addEventListener("waiting", function(){
+  setStatus(episodes[selectedEpisode].date + " · carregando…");
+});
+audioEl.addEventListener("ended", function(){
+  setStatus(episodes[selectedEpisode].date + " · episódio terminado");
+  updateProgress();
+  syncPlayButtons();
+});
+audioEl.addEventListener("error", function(){
+  loadFailed = true;
+  setStatus("Não carregou · toque no play p/ tentar");
+  syncPlayButtons();
+});
+
+if("mediaSession" in navigator){
+  try{
+    navigator.mediaSession.setActionHandler("play", playAudio);
+    navigator.mediaSession.setActionHandler("pause", function(){ audioEl.pause(); });
+    navigator.mediaSession.setActionHandler("seekbackward", function(){ skip(-15); });
+    navigator.mediaSession.setActionHandler("seekforward", function(){ skip(15); });
+  }catch(e){}
 }
 
 document.getElementById("search").addEventListener("input", function(){ render(this.value); });
 
 render("");
-selectEpisode(0);
+loadEpisode(0, false);
 </script>
 </body>
 </html>
