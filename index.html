@@ -237,6 +237,8 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
 <script>
 var FEED_URL = "https://muse.ai/podcasts/feed/1145462951988243/4ba12b33-af64-49fb-8831-0ed288c24c7c";
 
+/* Episódios já publicados, embutidos na página com o link direto do MP3:
+   o player toca a partir daqui, sem depender de buscar o feed RSS. */
 var episodes = [
   {
     num: 3, date: "11 de dezembro de 2026", duration: "61 min 30 s",
@@ -248,10 +250,11 @@ var episodes = [
       ["Inteligência artificial", "Anthropic adiou pré-treino para janeiro, OpenAI publicou novo benchmark e Google lançou agente Gemini para empresas"],
       ["São Paulo", "emergência por enchentes em Piracicaba e mais nove cidades, com auxílio de até R$ 3 mil por família"]
     ],
-    audio: null
+    durationSec: 3690,
+    audio: "https://muse.ai/podcasts/media/1145462951988243/4ba12b33-af64-49fb-8831-0ed288c24c7c/ep-26d1defc-4fe9-4871-bc81-8a685ef98b45.mp3"
   },
   {
-    num: 2, date: "10 de dezembro de 2026", duration: "49 min",
+    num: 2, date: "10 de dezembro de 2026", duration: "48 min 59 s",
     title: "Os resultados da Super Quarta e o pacote fiscal aprovado",
     topics: [
       ["Super Quarta resolvida", "Fed subiu os juros para 4% a 4,25% e projetou mais duas altas em 2027; Copom manteve a Selic em 13,75% pela segunda reunião seguida"],
@@ -260,15 +263,18 @@ var episodes = [
       ["IA e hardware", "Anthropic bloqueou o Claude para pesquisas de quebra de criptografia; AMD lançou o EPYC 9006 Venice com até 256 núcleos"],
       ["São Paulo", "PL 928/2026, fundos de pesquisa do Butantan, debate da tarifa zero e 71 projetos aprovados na Câmara"]
     ],
-    audio: null
+    durationSec: 2939,
+    audio: "https://muse.ai/podcasts/media/1145462951988243/4ba12b33-af64-49fb-8831-0ed288c24c7c/ep-5a0c17ec-79aa-4ed0-901e-97888fcf94a0.mp3"
   },
   {
     num: 1, date: "9 de dezembro de 2026", duration: "5 min 20 s",
-    title: "Episódio piloto — a Super Quarta",
+    title: "Super Quarta, Nvidia e o novo ciclo de chips",
     topics: [
-      ["A estreia do programa", "episódio piloto sobre a Super Quarta de 9 de dezembro, o dia em que o Fed, nos Estados Unidos, e o Copom, no Brasil, decidem os juros"]
+      ["A estreia do programa", "episódio piloto sobre a Super Quarta de 9 de dezembro, o dia em que o Fed, nos Estados Unidos, e o Copom, no Brasil, decidem os juros"],
+      ["Nvidia e chips", "o novo ciclo de chips e o que ele muda para a tecnologia"]
     ],
-    audio: null
+    durationSec: 320,
+    audio: "https://muse.ai/podcasts/media/1145462951988243/4ba12b33-af64-49fb-8831-0ed288c24c7c/ep-c3c790bc-1b6e-40b8-b6b1-36d6db2d5c44.mp3"
   }
 ];
 
@@ -326,7 +332,9 @@ function render(filter){
   }
 }
 
-/* Busca os áudios (e episódios novos) direto do feed público. */
+/* O feed só é buscado para descobrir episódios novos, ainda não embutidos
+   na página. Se a busca falhar, nada muda: os episódios embutidos continuam
+   tocando normalmente e nenhum erro é mostrado. */
 function loadFeed(){
   if(feedPromise) return feedPromise;
   feedPromise = fetch(FEED_URL).then(function(r){
@@ -352,31 +360,27 @@ function loadFeed(){
         });
       }
     });
-    if(!found.length) throw new Error("vazio");
-    /* casa os áudios com os episódios conhecidos, do mais recente ao mais antigo */
-    found.forEach(function(f, idx){
-      if(episodes[idx]){
-        if(!episodes[idx].audio) episodes[idx].audio = f.audio;
-        var secs = parseDuration(f.duration);
-        if(secs) episodes[idx].durationSec = secs;
-      }
-    });
-    if(current === null) setPlayerEpisode(0);
-    /* episódios mais novos que os desta página entram no topo */
-    if(found.length > episodes.length){
-      var extra = found.slice(0, found.length - episodes.length);
-      var base = episodes.length;
-      extra.forEach(function(f, idx){
-        episodes.splice(idx, 0, {
+    if(!found.length) return false;
+    /* só entram os episódios cujo MP3 ainda não está embutido na página */
+    var known = {};
+    episodes.forEach(function(ep){ if(ep.audio) known[ep.audio] = true; });
+    var extra = found.filter(function(f){ return !known[f.audio]; });
+    if(extra.length){
+      var base = episodes.reduce(function(m, ep){ return Math.max(m, ep.num || 0); }, 0);
+      var novos = extra.map(function(f, idx){
+        return {
           num: base + extra.length - idx,
           date: f.pubDate ? f.pubDate.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}) : "",
           duration: humanDuration(parseDuration(f.duration)),
           durationSec: parseDuration(f.duration),
-          title: f.title.replace(/^Economia e Tecnologia\s*[—-]\s*/i,""),
+          title: f.title.replace(/^Economia e Tecnologia\s*[\u2014-]\s*/i,""),
           topics: f.description ? [["Neste episódio", f.description.slice(0,280)]] : [],
           audio: f.audio
-        });
+        };
       });
+      episodes = novos.concat(episodes);
+      if(current !== null) current += novos.length;
+      selectedEpisode += novos.length;
       render(document.getElementById("search").value);
       if(current === null) setPlayerEpisode(0);
     }
@@ -435,7 +439,7 @@ function refreshStatus(cur, dur){
   if(playerState === "erro") return;
   var pct = dur ? Math.round(cur / dur * 100) : 0;
   var total = dur ? " · duração total " + fmt(dur) : "";
-  if(playerState === "carregando") pStatusEl.textContent = "Carregando o áudio do feed…" + total;
+  if(playerState === "carregando") pStatusEl.textContent = "Carregando o áudio…" + total;
   else if(playerState === "tocando") pStatusEl.textContent = "Tocando agora · " + pct + "% ouvido" + total;
   else if(playerState === "pausado") pStatusEl.textContent = "Pausado · " + pct + "% ouvido" + total;
   else if(playerState === "encerrado") pStatusEl.textContent = "Episódio encerrado · 100% ouvido. Obrigado por ouvir!";
@@ -501,22 +505,15 @@ function playEpisode(i, seekSeconds){
   pendingSeekSeconds = (typeof seekSeconds === "number") ? seekSeconds : null;
   playerState = "carregando";
   setPlayerEpisode(i);
-  audio.pause();
-  if(audio.src){ audio.removeAttribute("src"); audio.load(); }
   updateTimes(typeof seekSeconds === "number" ? seekSeconds : 0);
-  var start = function(){
-    if(current !== i) return;
-    if(ep.audio){
-      audio.src = ep.audio;
-      audio.play().catch(function(){
-        setStatus("Não consegui tocar aqui — use “Ouvir no app de podcast”.");
-      });
-    } else {
-      setStatus("O áudio não carregou nesta página. Toque em “Ouvir no app de podcast” ou assine o feed.");
-    }
-  };
-  if(ep.audio){ start(); }
-  else{ loadFeed().then(start); }
+  if(ep.audio){
+    audio.src = ep.audio;
+    audio.play().catch(function(){
+      if(current === i) setStatus("Não consegui tocar aqui \u2014 use \u201cOuvir no app de podcast\u201d.");
+    });
+  } else {
+    setStatus("Este episódio ainda não tem áudio nesta página \u2014 ouça pelo aplicativo de podcast.");
+  }
 }
 
 /* Pula para um ponto do episódio, carregando o áudio se ainda não tiver começado. */
@@ -558,6 +555,11 @@ audio.addEventListener("pause", function(){
 audio.addEventListener("ended", function(){
   playerState = "encerrado";
   updateTimes();
+});
+audio.addEventListener("error", function(){
+  if(current !== null && audio.src){
+    setStatus("Não consegui carregar este áudio aqui \u2014 use \u201cOuvir no app de podcast\u201d.");
+  }
 });
 audio.addEventListener("loadedmetadata", function(){
   if(isFinite(audio.duration) && audio.duration > 0) knownDuration = audio.duration;
