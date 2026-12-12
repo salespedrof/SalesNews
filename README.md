@@ -1,6 +1,6 @@
 # Salesnews — Economia e Tecnologia
 
-Podcast diário com pedrinhoinho e Alex: economia do Brasil e do mundo, tecnologia (hardware novo da NVIDIA, AMD e Intel, novas IAs) e política com foco no Brasil e em São Paulo. Em linguagem simples, para quem está começando.
+Podcast diário com Pedro e Alex: economia do Brasil e do mundo, tecnologia (hardware novo da NVIDIA, AMD e Intel, novas IAs) e política com foco no Brasil e em São Paulo. Em linguagem simples, para quem está começando.
 
 Episódio novo todo dia, por volta das 8h (horário de São Paulo). Aos sábados, "Especial de sábado", educativo sobre economia e investimentos. Aos domingos, resumo da semana.
 
@@ -12,6 +12,7 @@ Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste reposit
 
 ## Episódios
 
+- Episódio 4 — 12 de dezembro de 2026 — Especial de sábado: renda fixa do zero e CDB — 55 min 51 s — https://open.spotify.com/episode/4Eta9i2wV6Hz7WfRA6ZIPU
 - Episódio 3 — 11 de dezembro de 2026 — Dólar a R$ 5,78, o tombo dos chips e o pacote fiscal aprovado — 61 min 31 s — https://open.spotify.com/episode/5tnY8b8HNVp37lsWXVLETC
 - Episódio 2 — 10 de dezembro de 2026 — Os resultados da Super Quarta e o pacote fiscal aprovado — 48 min 59 s — https://open.spotify.com/episode/3ZHaB9s20cnu7PZrje73IF
 - Episódio 1 — 9 de dezembro de 2026 — Super Quarta, Nvidia e o novo ciclo de chips — 5 min 21 s — https://open.spotify.com/episode/7xUxWZhRs8a8PgIzxoLCBW
