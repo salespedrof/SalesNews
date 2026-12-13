@@ -12,6 +12,7 @@ Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste reposit
 
 ## Episódios
 
+- Episódio 5 — 13 de dezembro de 2026 — Resumo da semana: pacote fiscal aprovado, juros altos e o tombo dos chips — 1 h 7 min 15 s — https://open.spotify.com/episode/35tyUdtQyqIdTxv0HCR4tr
 - Episódio 4 — 12 de dezembro de 2026 — Especial de sábado: renda fixa do zero e CDB — 55 min 51 s — https://open.spotify.com/episode/4Eta9i2wV6Hz7WfRA6ZIPU
 - Episódio 3 — 11 de dezembro de 2026 — Dólar a R$ 5,78, o tombo dos chips e o pacote fiscal aprovado — 61 min 31 s — https://open.spotify.com/episode/5tnY8b8HNVp37lsWXVLETC
 - Episódio 2 — 10 de dezembro de 2026 — Os resultados da Super Quarta e o pacote fiscal aprovado — 48 min 59 s — https://open.spotify.com/episode/3ZHaB9s20cnu7PZrje73IF
