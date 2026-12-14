@@ -6,6 +6,10 @@ Episódio novo todo dia, por volta das 8h (horário de São Paulo). Aos sábados
 
 - Site: https://salespedrof.github.io/SalesNews/
 - Spotify: https://open.spotify.com/show/3H730WBlItICt9BkjTRq2L
+- TikTok (vídeos curtos diários): https://www.tiktok.com/@economizando.temp1
+- YouTube (Shorts diários): https://www.youtube.com/@economizandotempo1
+- Instagram (Reels diários): https://www.instagram.com/economizandotempo1
+- Todos os links: https://salespedrof.github.io/SalesNews/links.html
 - Feed RSS para assinar em qualquer app de podcast: https://muse.ai/podcasts/feed/1145462951988243/4ba12b33-af64-49fb-8831-0ed288c24c7c
 
 Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste repositório ficam o site e a lista de episódios, atualizados diariamente.
