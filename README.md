@@ -12,6 +12,7 @@ Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste reposit
 
 ## Episódios
 
+- Episódio 6 — 14 de dezembro de 2026 — Supersalários no Congresso, Focus e a semana decisiva — 59 min 9 s — https://open.spotify.com/episode/3EuPmingOdqRLZnCY8W1wv
 - Episódio 5 — 13 de dezembro de 2026 — Resumo da semana: pacote fiscal aprovado, juros altos e o tombo dos chips — 1 h 3 min 19 s — https://open.spotify.com/episode/4E02RsCqS6AAgucSmWYTMh
 - Episódio 4 — 12 de dezembro de 2026 — Especial de sábado: renda fixa do zero e CDB — 55 min 44 s — https://open.spotify.com/episode/0gk8RVnMJkdRZ05IVHkuY4
 - Episódio 3 — 11 de dezembro de 2026 — Dólar a R$ 5,78, o tombo dos chips e o pacote fiscal aprovado — 57 min 54 s — https://open.spotify.com/episode/7AoP1SEdSY8RYvaOisE1QK
