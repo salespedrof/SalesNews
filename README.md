@@ -12,9 +12,9 @@ Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste reposit
 
 ## Episódios
 
-- Episódio 6 — 14 de dezembro de 2026 — Supersalários no Congresso, Focus e a semana decisiva — 59 min 9 s — https://open.spotify.com/episode/3EuPmingOdqRLZnCY8W1wv
-- Episódio 5 — 13 de dezembro de 2026 — Resumo da semana: pacote fiscal aprovado, juros altos e o tombo dos chips — 1 h 3 min 19 s — https://open.spotify.com/episode/4E02RsCqS6AAgucSmWYTMh
-- Episódio 4 — 12 de dezembro de 2026 — Especial de sábado: renda fixa do zero e CDB — 55 min 44 s — https://open.spotify.com/episode/0gk8RVnMJkdRZ05IVHkuY4
-- Episódio 3 — 11 de dezembro de 2026 — Dólar a R$ 5,78, o tombo dos chips e o pacote fiscal aprovado — 57 min 54 s — https://open.spotify.com/episode/7AoP1SEdSY8RYvaOisE1QK
-- Episódio 2 — 10 de dezembro de 2026 — Os resultados da Super Quarta e o pacote fiscal aprovado — 48 min 10 s — https://open.spotify.com/episode/4TYyi1JctUMwVsjGjTLvKU
-- Episódio 1 — 9 de dezembro de 2026 — Super Quarta, Nvidia e o novo ciclo de chips — 5 min 13 s — https://open.spotify.com/episode/27nNLVdGxXfaWDq39RKJfY
+- Episódio 6 — 14 de dezembro de 2026 — Supersalários no Congresso, Focus e a semana decisiva — 1 h 3 min 21 s — https://open.spotify.com/episode/3edRmYB1SisVeNaoLoCfl2
+- Episódio 5 — 13 de dezembro de 2026 — Resumo da semana: pacote fiscal aprovado, juros altos e o tombo dos chips — 1 h 7 min 3 s — https://open.spotify.com/episode/4exVk1cBSpELZDPiiAviL5
+- Episódio 4 — 12 de dezembro de 2026 — Especial de sábado: renda fixa do zero e CDB — 1 h 2 min 30 s — https://open.spotify.com/episode/7yNJ9HT83RLQBg44cGsWif
+- Episódio 3 — 11 de dezembro de 2026 — Dólar a R$ 5,78, o tombo dos chips e o pacote fiscal aprovado — 1 h 1 min 30 s — https://open.spotify.com/episode/6sUeqzlt98eMY9yWZFQxKB
+- Episódio 2 — 10 de dezembro de 2026 — Os resultados da Super Quarta e o pacote fiscal aprovado — 53 min 56 s — https://open.spotify.com/episode/5tAjxiPGAUu4xLyVPJGeW8
+- Episódio 1 — 9 de dezembro de 2026 — Super Quarta, Nvidia e o novo ciclo de chips — 5 min 54 s — https://open.spotify.com/episode/6hViU3zAt434GJMl1JBzU6
