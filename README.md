@@ -1,4 +1,4 @@
-# Salesnews — Economia e Tecnologia
+# SalesNews — Economia e Tecnologia
 
 Podcast diário com Pedro e Vanessa: economia do Brasil e do mundo, tecnologia (hardware novo da NVIDIA, AMD e Intel, novas IAs) e política com foco no Brasil e em São Paulo. Em linguagem simples, para quem está começando.
 

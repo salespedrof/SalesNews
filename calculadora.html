@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora de rendimento e scanner de print — Economia e Tecnologia</title>
-<meta name="description" content="Simule quanto seu dinheiro pode render em CDB, LCI, LCA, poupança e Tesouro Selic — ou escaneie o print da oferta e a gente preenche pra você. Taxas atuais e linguagem simples.">
+<meta name="description" content="Simule quanto seu dinheiro pode render em CDB, LCI, LCA, poupança e Tesouro Selic — ou escaneie o print da oferta e a gente preenche pra você. Taxas de referência e linguagem simples.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   body{background:linear-gradient(180deg,#0b2436 0%,#102f47 320px,#eef2f5 320px);min-height:100vh;color:#16324a}
@@ -18,7 +18,7 @@
   label{display:block;font-size:14px;font-weight:700;color:#0b2436;margin-bottom:6px}
   .ajuda{font-size:13px;color:#5a7186;font-weight:400;line-height:1.4;margin-top:5px}
   input,select{width:100%;padding:13px 14px;border:2px solid #d5e0ea;border-radius:12px;font-size:17px;color:#0b2436;background:#fbfdff}
-  input:focus,select:focus{outline:none;border-color:#f0a83c}
+  input:focus,select:focus{outline:3px solid rgba(240,168,60,.55);outline-offset:1px;border-color:#f0a83c}
   .prazo{display:flex;gap:8px}.prazo input{flex:1}.prazo select{width:118px;flex:none}
   .taxas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
   .taxa{background:#0b2436;color:#fff;border-radius:14px;padding:14px}
@@ -30,6 +30,7 @@
   .res span{font-size:13px;color:#5a7186;display:block;line-height:1.35}
   .res b{font-size:21px;color:#0b2436;display:block;margin-top:4px}
   .res.destaque{background:#f0a83c}.res.destaque b{font-size:26px}.res.destaque span{color:#6b4a12}
+  .tabela-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
   th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #e3ebf2}
   th:first-child,td:first-child{text-align:left}
@@ -49,10 +50,11 @@
   .scan-body.aberto{display:block}
   .privacy{background:#0a1e2e;border:1px solid #1f4a68;border-radius:14px;padding:13px 15px;font-size:14px;color:#a9c0d1;line-height:1.55;margin-bottom:16px}
   .privacy strong{color:#f4f8fb}.privacy .warn{color:#ffc36b;font-weight:700}
-  .drop{display:block;border:2px dashed #2c5a7d;border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;background:#0d2a40;color:#f4f8fb}
+  .drop{position:relative;display:block;border:2px dashed #2c5a7d;border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;background:#0d2a40;color:#f4f8fb}
   .drop:hover,.drop.over{border-color:#f0a83c}
   .drop .big{font-weight:800;font-size:17px}.drop .small{color:#a9c0d1;font-size:14px;margin-top:4px}
-  .drop input{display:none}
+  .drop input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .drop:focus-within{border-color:#f0a83c;outline:3px solid rgba(240,168,60,.55);outline-offset:2px}
   .examples{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center;color:#a9c0d1;font-size:14px;font-weight:600}
   .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;font-size:15px}
   .btn-ghost{background:transparent;color:#ffc36b;border:1.5px solid #2c5a7d}
@@ -78,13 +80,12 @@
   .extra-note b{color:#0b2436}
   .extra-note.alerta{background:#fff1ee;border:2px solid #ff8a7a}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body>
 <div class="wrap">
   <a class="voltar" href="./">← Voltar ao podcast</a>
   <h1>🧮 Calculadora de rendimento</h1>
-  <p class="sub">Descubra quanto seu dinheiro pode render, com as taxas atuais e sem economês. Tem um print da oferta? O scanner abaixo preenche a calculadora para você. É uma simulação para aprender — com Pedro e Vanessa, do podcast Economia e Tecnologia.</p>
+  <p class="sub">Descubra quanto seu dinheiro pode render, com as taxas de referência e sem economês. Tem um print da oferta? O scanner abaixo preenche a calculadora para você. É uma simulação para aprender — com Pedro e Vanessa, do podcast Economia e Tecnologia.</p>
 
   <section class="card">
     <h2>Taxas de referência</h2>
@@ -205,10 +206,10 @@
 
   <section class="card">
     <h2>Ano a ano</h2>
-    <table>
+    <div class="tabela-wrap"><table>
       <thead><tr><th>Ano</th><th>Investido</th><th>Saldo bruto</th><th>Líquido se sacasse</th></tr></thead>
       <tbody id="tabelaAnos"></tbody>
-    </table>
+    </table></div>
   </section>
 
   <section class="card explica">
@@ -217,12 +218,12 @@
     <p><b>O que é o CDI?</b> É uma taxa muito parecida com a Selic, usada como referência pelos bancos. Quando um CDB rende “100% do CDI”, ele rende praticamente o CDI inteiro; “90% do CDI” rende um pouco menos que ele.</p>
     <p><b>CDB, LCI e LCA:</b> você empresta dinheiro ao banco e ele devolve com um extra. A diferença principal aqui: CDB paga Imposto de Renda sobre o lucro; LCI e LCA são isentas — por isso costumam render um percentual menor do CDI, e mesmo assim podem valer a pena.</p>
     <p><b>Por que o imposto diminui com o tempo?</b> No CDB e no Tesouro, o imposto sobre o lucro cai conforme o prazo: 22,5% até 6 meses, 20% até 1 ano, 17,5% até 2 anos e 15% depois de 2 anos. É um incentivo para deixar o dinheiro guardado por mais tempo.</p>
-    <p><b>Poupança:</b> com a Selic acima de 8,5% ao ano, ela rende 0,5% ao mês mais a TR (hoje perto de zero) e é isenta de imposto — mas costuma render bem menos que as outras opções.</p>
+    <p><b>Poupança:</b> com a Selic acima de 8,5% ao ano, ela rende 0,5% ao mês mais a TR e é isenta de imposto — mas costuma render bem menos que as outras opções.</p>
     <p><b>Tesouro Selic:</b> você empresta ao governo e recebe a Selic, menos uma taxinha anual pequena. Também paga o imposto regressivo.</p>
     <p><b>Ganho real:</b> não basta o número crescer; os preços também sobem. O “poder de compra de hoje” desconta a inflação (IPCA) para mostrar quanto seu dinheiro final valeria nos preços de hoje.</p>
   </section>
 
-  <div class="aviso">⚠️ <b>Simulação com valores ilustrativos.</b> Não é recomendação de investimento. As taxas mudam com o tempo (decisões do Banco Central, inflação de cada mês) e variam de banco para banco; aqui supomos as taxas atuais constantes durante todo o prazo, o que é uma simplificação. Rentabilidade estimada não garante o futuro. Antes de investir, compare as ofertas e leia as condições.</div>
+  <div class="aviso">⚠️ <b>Simulação com valores ilustrativos.</b> Não é recomendação de investimento. As taxas mudam com o tempo (decisões do Banco Central, inflação de cada mês) e variam de banco para banco; aqui supomos as taxas de referência constantes durante todo o prazo, o que é uma simplificação. A conta não inclui IOF de resgate antes de 30 dias nem taxas do banco ou da corretora. Rentabilidade estimada não garante o futuro. Antes de investir, compare as ofertas e leia as condições.</div>
 
   <footer>
     Economia e Tecnologia — podcast diário com Pedro e Vanessa<br>
@@ -236,12 +237,14 @@
 const TAXAS_REFERENCIA = {
   selic: 13.75,        // % ao ano — meta da Selic (Copom, 09/12/2026)
   cdi: 13.65,          // % ao ano — CDI aproximado
-  ipca12m: 4.82,       // % em 12 meses até novembro/2026 (IBGE)
+  ipca12m: 4.82,       // % em 12 meses (IBGE)
+  ipcaPeriodo: "até novembro/2026",
   poupancaMes: 0.5,    // % ao mês + TR (Selic acima de 8,5% ao ano)
   atualizadoEm: "13/12/2026"
 };
 
 const $ = id => document.getElementById(id);
+const escHtml = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 const pct = (v,c=2) => v.toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c}) + "%";
 function numero(id){
@@ -255,8 +258,8 @@ const TIPOS = {
   cdb:      {nome:"CDB", percentual:100, imposto:true,  ajuda:"Você empresta ao banco. Paga Imposto de Renda sobre o lucro, que diminui com o tempo.", rotulo:"Rende quanto do CDI? (%)", ajudaPct:"Exemplo comum: 100% do CDI."},
   lci:      {nome:"LCI", percentual:90,  imposto:false, ajuda:"Você empresta ao banco, ligado a imóveis. Isenta de Imposto de Renda.", rotulo:"Rende quanto do CDI? (%)", ajudaPct:"Exemplo comum: 90% do CDI, sem imposto."},
   lca:      {nome:"LCA", percentual:90,  imposto:false, ajuda:"Você empresta ao banco, ligado ao agronegócio. Isenta de Imposto de Renda.", rotulo:"Rende quanto do CDI? (%)", ajudaPct:"Exemplo comum: 90% do CDI, sem imposto."},
-  poupanca: {nome:"Poupança", percentual:0.5, imposto:false, ajuda:"A caderneta clássica. Isenta de imposto, mas rende pouco.", rotulo:"Rendimento da poupança (% ao mês)", ajudaPct:"Regra atual: 0,5% ao mês + TR (perto de zero)."},
-  tesouro:  {nome:"Tesouro Selic", percentual:0.2, imposto:true, ajuda:"Você empresta ao governo e recebe a Selic, menos uma taxinha. Paga imposto regressivo.", rotulo:"Taxa anual descontada (% ao ano)", ajudaPct:"Taxinha do Tesouro; exemplo: 0,20% ao ano."}
+  poupanca: {nome:"Poupança", percentual:0.5, imposto:false, ajuda:"A caderneta clássica. Isenta de imposto, mas rende pouco.", rotulo:"Rendimento da poupança (% ao mês)", ajudaPct:"Regra atual: 0,5% ao mês + TR."},
+  tesouro:  {nome:"Tesouro Selic", percentual:0.2, imposto:true, ajuda:"Você empresta ao governo e recebe a Selic, menos uma taxinha. Paga imposto regressivo.", rotulo:"Taxa anual descontada (% ao ano)", ajudaPct:"Taxa de custódia do Tesouro; exemplo: 0,20% ao ano (pode haver isenção para valores menores)."}
 };
 function aliquota(dias){
   if(dias <= 180) return 0.225;
@@ -330,7 +333,7 @@ function calcular(){
   if(meses >= 120){
     var anosPrazo = (meses/12).toLocaleString("pt-BR",{maximumFractionDigits:1});
     var fatorPrecos = Math.pow(1 + ipca/100, meses/12);
-    extras += '<div class="extra-note alerta">⏳ <b>Prazo longo: leia com calma.</b> Esta simulação congela as taxas de hoje (Selic, CDI e inflação) durante os ' + anosPrazo + ' anos inteiros. Na vida real, elas mudam ano a ano — então, em prazos longos, o resultado é um “se tudo ficasse igual”, não uma previsão. E a inflação também acumula: a ' + pct(ipca) + ' ao ano por ' + anosPrazo + ' anos, os preços multiplicariam por cerca de ' + fatorPrecos.toLocaleString("pt-BR",{maximumFractionDigits:1}) + ' vezes. É por isso que o valor final parece gigante, mas o poder de compra dele, nos preços de hoje, é bem menor.</div>';
+    extras += '<div class="extra-note alerta">⏳ <b>Prazo longo: leia com calma.</b> Esta simulação congela as taxas de referência (Selic, CDI e inflação) durante os ' + anosPrazo + ' anos inteiros. Na vida real, elas mudam ano a ano — então, em prazos longos, o resultado é um “se tudo ficasse igual”, não uma previsão. E a inflação também acumula: a ' + pct(ipca) + ' ao ano por ' + anosPrazo + ' anos, os preços multiplicariam por cerca de ' + fatorPrecos.toLocaleString("pt-BR",{maximumFractionDigits:1}) + ' vezes. É por isso que o valor final parece gigante, mas o poder de compra dele, nos preços de hoje, é bem menor.</div>';
   }
   if(info.notaTaxa) extras += '<div class="extra-note">📸 <b>Preenchido pelo scanner.</b> ' + info.notaTaxa + '</div>';
   if(isFinite(info.minimo) && info.minimo > 0 && numero("inicial") < info.minimo)
@@ -340,7 +343,7 @@ function calcular(){
   } else {
     var acima = r.bruto - 250000;
     extras += '<div class="extra-note' + (acima > 0 ? ' alerta' : '') + '">🛡️ <b>Cobertura do FGC: sim.</b> Se o banco quebrar, o FGC devolve até R$ 250 mil por CPF, por instituição, incluindo o rendimento (teto global de R$ 1 milhão a cada 4 anos).' +
-      (acima > 0 ? ' <b>Atenção:</b> nesta simulação, ' + brl(acima) + ' ficariam acima do limite coberto — vale dividir entre bancos.' : ' Nesta simulação, você estaria dentro do limite coberto' + (info.banco ? ' no ' + info.banco : '') + '.') + '</div>';
+      (acima > 0 ? ' <b>Atenção:</b> nesta simulação, ' + brl(acima) + ' ficariam acima do limite coberto — vale dividir entre bancos.' : ' Nesta simulação, você estaria dentro do limite coberto' + (info.banco ? ' no ' + escHtml(info.banco) : '') + '.') + '</div>';
   }
   var liqTxt = info.liquidez === "diaria"
     ? "Liquidez diária: dá para resgatar em qualquer dia útil. Bom para reserva de emergência — mas resgatar antes de 30 dias pode ter IOF, e o imposto é maior nos primeiros meses."
@@ -372,16 +375,16 @@ function trocarTipo(){
 $("taxasRef").innerHTML =
   '<div class="taxa"><span>Selic (meta)</span><b>' + pct(TAXAS_REFERENCIA.selic) + '</b><span>ao ano — Banco Central</span></div>' +
   '<div class="taxa"><span>CDI aproximado</span><b>' + pct(TAXAS_REFERENCIA.cdi) + '</b><span>ao ano — referência dos bancos</span></div>' +
-  '<div class="taxa"><span>Inflação (IPCA, 12 meses)</span><b>' + pct(TAXAS_REFERENCIA.ipca12m) + '</b><span>até novembro/2026 — IBGE</span></div>' +
+  '<div class="taxa"><span>Inflação (IPCA, 12 meses)</span><b>' + pct(TAXAS_REFERENCIA.ipca12m) + '</b><span>' + TAXAS_REFERENCIA.ipcaPeriodo + ' — IBGE</span></div>' +
   '<div class="taxa"><span>Poupança</span><b>' + pct(TAXAS_REFERENCIA.poupancaMes) + '</b><span>ao mês + TR</span></div>';
 $("atualizadoEm").textContent = "Taxas de referência atualizadas em " + TAXAS_REFERENCIA.atualizadoEm +
-  " (fontes: Banco Central e IBGE). Elas mudam com o tempo; a simulação supõe as taxas atuais constantes durante todo o prazo.";
+  " (fontes: Banco Central e IBGE). Elas mudam com o tempo; a simulação supõe as taxas de referência constantes durante todo o prazo.";
 $("cdi").value   = String(TAXAS_REFERENCIA.cdi).replace(".", ",");
 $("selic").value = String(TAXAS_REFERENCIA.selic).replace(".", ",");
 $("ipca").value  = String(TAXAS_REFERENCIA.ipca12m).replace(".", ",");
 ["inicial","aporte","prazo","prazoUnidade","percentual","cdi","selic","ipca"].forEach(id =>
   $(id).addEventListener("input", calcular));
-$("tipo").addEventListener("change", trocarTipo);
+$("tipo").addEventListener("change", function(){ window.__escInfo = null; trocarTipo(); });
 trocarTipo();
 </script>
 <script>
@@ -533,23 +536,42 @@ fileInput.addEventListener("change",function(){
   if(fileInput.files&&fileInput.files[0])handleFile(fileInput.files[0]);
 });
 
+var previewUrl=null;
 function handleFile(file){
   if(!/^image\//.test(file.type)){setStatus("err","Esse arquivo não é uma imagem. Envie um print ou foto da oferta.");return}
-  var url=URL.createObjectURL(file);
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  var url=URL.createObjectURL(file); previewUrl=url;
   $("escPreviewImg").src=url;
   $("escPreview").style.display="block";
   runOCR(file);
 }
 
+var tesseractPromise=null;
+function loadTesseract(){
+  if(typeof Tesseract!=="undefined")return Promise.resolve();
+  if(!tesseractPromise){
+    tesseractPromise=new Promise(function(resolve,reject){
+      var sc=document.createElement("script");
+      sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      sc.onload=resolve; sc.onerror=reject;
+      document.head.appendChild(sc);
+    });
+  }
+  return tesseractPromise;
+}
+window.__loadTesseract=loadTesseract;
 function runOCR(file){
   if(typeof Tesseract==="undefined"){
-    setStatus("err","A leitura automática não carregou (sem internet?). Sem problema: preencha os campos abaixo na mão.");
+    setStatus("ok","Preparando a leitura automática…");
+    loadTesseract().then(function(){runOCR(file)}).catch(function(){
+      setStatus("err","A leitura automática não carregou (sem internet?). Sem problema: preencha os campos abaixo na mão.");
+    });
     return;
   }
   var prog=$("escProgress"),fill=$("escProgressFill"),txt=$("escProgressText");
   prog.style.display="block"; fill.style.width="5%"; txt.textContent="Preparando a leitura…";
   $("escStatus").className="status";
-  Tesseract.recognize(file,"por+eng",{
+  Tesseract.recognize(file,"por",{
     logger:function(m){
       if(m.status==="recognizing text"){
         var p=Math.round((m.progress||0)*100);
@@ -618,7 +640,7 @@ function aplicarNaCalculadora(){
     else if(tt==="ipca")taxaAno=((1+ipcaRef/100)*(1+tv/100)-1)*100;
     else if(tt==="selic")taxaAno=selicRef+tv;
     percentual=taxaAno/cdiRef*100;
-    if(tt!=="cdi")notaTaxa="A taxa do print equivale a cerca de "+percentual.toFixed(1).replace(".",",")+"% do CDI com as taxas de hoje — foi assim que preenchemos a calculadora.";
+    if(tt!=="cdi")notaTaxa="A taxa do print equivale a cerca de "+percentual.toFixed(1).replace(".",",")+"% do CDI com as taxas de referência — foi assim que preenchemos a calculadora.";
   }
   $("tipo").value=tipoCalc;
   trocarTipo();
@@ -641,7 +663,7 @@ $("escAplicar").addEventListener("click",aplicarNaCalculadora);
 // Scanner como facilitador: abre/fecha e deep-link #escanear
 (function(){
   var body=document.getElementById("scanBody"), btn=document.getElementById("scanToggle");
-  function abrir(){body.classList.add("aberto");btn.setAttribute("aria-expanded","true");btn.textContent="📸 Fechar o scanner"}
+  function abrir(){body.classList.add("aberto");if(window.__loadTesseract)window.__loadTesseract().catch(function(){});btn.setAttribute("aria-expanded","true");btn.textContent="📸 Fechar o scanner"}
   function fechar(){body.classList.remove("aberto");btn.setAttribute("aria-expanded","false");btn.textContent="📸 Escanear print e preencher pra mim"}
   btn.addEventListener("click",function(){body.classList.contains("aberto")?fechar():abrir()});
   function checarHash(){if(location.hash==="#escanear"){abrir();document.getElementById("escanear")?.scrollIntoView?.({behavior:"smooth",block:"start"})}}
