@@ -327,6 +327,11 @@ function calcular(){
   // Extras: FGC, liquidez e comparação com a poupança (mesmo resultado da calculadora)
   var info = window.__escInfo || {};
   var extras = "";
+  if(meses >= 120){
+    var anosPrazo = (meses/12).toLocaleString("pt-BR",{maximumFractionDigits:1});
+    var fatorPrecos = Math.pow(1 + ipca/100, meses/12);
+    extras += '<div class="extra-note alerta">⏳ <b>Prazo longo: leia com calma.</b> Esta simulação congela as taxas de hoje (Selic, CDI e inflação) durante os ' + anosPrazo + ' anos inteiros. Na vida real, elas mudam ano a ano — então, em prazos longos, o resultado é um “se tudo ficasse igual”, não uma previsão. E a inflação também acumula: a ' + pct(ipca) + ' ao ano por ' + anosPrazo + ' anos, os preços multiplicariam por cerca de ' + fatorPrecos.toLocaleString("pt-BR",{maximumFractionDigits:1}) + ' vezes. É por isso que o valor final parece gigante, mas o poder de compra dele, nos preços de hoje, é bem menor.</div>';
+  }
   if(info.notaTaxa) extras += '<div class="extra-note">📸 <b>Preenchido pelo scanner.</b> ' + info.notaTaxa + '</div>';
   if(isFinite(info.minimo) && info.minimo > 0 && numero("inicial") < info.minimo)
     extras += '<div class="extra-note alerta">⚠️ <b>Abaixo do valor mínimo:</b> esta oferta pede no mínimo ' + brl(info.minimo) + '.</div>';
