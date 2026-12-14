@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Escanear investimento — Economia e Tecnologia</title>
+<meta name="description" content="Envie o print de uma oferta de investimento e veja quanto renderia de verdade, com imposto, inflação e cobertura do FGC. A imagem não sai do seu aparelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --navy:#0b2436; --navy2:#0e2d43; --card:#102f45; --card2:#143650;
+  --amber:#f0a83c; --amber2:#ffc36b; --ink:#f4f8fb; --muted:#a9c0d1; --muted2:#7e9bb1;
+  --line:#1f4a68; --green:#3ecf8e; --red:#ff8a7a; --radius:18px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.5}
+button,input,select,summary{min-height:44px;font:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 56px}
+/* header */
+.top{display:flex;align-items:flex-start;gap:14px;padding:10px 2px 18px}
+.scan-ico{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--amber);display:grid;place-items:center}
+.scan-ico svg{width:30px;height:30px;stroke:var(--navy)}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.08;margin:0;font-weight:900;letter-spacing:-.02em}
+h1 .amber{color:var(--amber)}
+.beta{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--amber);color:var(--navy);
+  font-size:12px;font-weight:900;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
+.lede{color:var(--muted);margin:8px 0 0;font-size:16px;max-width:56ch}
+.privacy{display:flex;gap:12px;background:#0a1e2e;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:6px 0 18px}
+.privacy svg{flex:0 0 auto;width:22px;height:22px;stroke:var(--green);margin-top:2px}
+.privacy p{margin:0;font-size:14.5px;color:var(--muted)}
+.privacy strong{color:var(--ink)}
+.privacy .warn{color:var(--amber2);font-weight:700}
+/* rates */
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rate small{display:block;color:var(--muted2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rate b{font-family:"IBM Plex Mono",monospace;font-size:16px;color:var(--amber2)}
+.rates-date{grid-column:1/-1;color:var(--muted2);font-size:12.5px;margin:0}
+@media(max-width:560px){.rates{grid-template-columns:1fr 1fr}}
+/* steps */
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);
+  display:grid;place-items:center;font-weight:900;font-size:17px}
+.step h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.step .hint{color:var(--muted);font-size:14.5px;margin:4px 0 16px 46px}
+@media(max-width:480px){.step .hint{margin-left:0}.step{padding:16px}}
+/* dropzone */
+.drop{display:block;border:2px dashed #2c5a7d;border-radius:18px;padding:28px 18px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;background:#0d2a40}
+.drop:hover,.drop.over{border-color:var(--amber);background:#12324c}
+.drop svg{width:44px;height:44px;stroke:var(--amber);margin-bottom:8px}
+.drop .big{font-weight:800;font-size:17px;margin:0}
+.drop .small{color:var(--muted);font-size:14px;margin:4px 0 0}
+.drop input{display:none}
+.examples{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.examples span{color:var(--muted);font-size:14px;font-weight:600}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-amber{background:var(--amber);color:var(--navy)}
+.btn-amber:hover{background:var(--amber2)}
+.btn-ghost{background:transparent;color:var(--amber2);border:1.5px solid #2c5a7d}
+.btn-ghost:hover{border-color:var(--amber)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.preview{display:none;margin-top:16px}
+.preview img{width:100%;max-height:420px;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#081b2a}
+.progress{display:none;margin-top:16px}
+.progress .bar{height:10px;border-radius:99px;background:#081b2a;overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--amber);border-radius:99px;transition:width .25s}
+.progress p{margin:8px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+.status{margin-top:14px;font-size:14.5px;font-weight:600;display:none;border-radius:12px;padding:12px 14px}
+.status.ok{display:block;background:rgba(62,207,142,.12);color:#8fe6bd;border:1px solid rgba(62,207,142,.4)}
+.status.err{display:block;background:rgba(255,138,122,.1);color:#ffb3a7;border:1px solid rgba(255,138,122,.4)}
+/* fields */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.field label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:6px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;display:none}
+.tag.miss{display:inline-block;background:rgba(240,168,60,.16);color:var(--amber2);border:1px solid rgba(240,168,60,.5)}
+.tag.read{display:inline-block;background:rgba(62,207,142,.14);color:#8fe6bd;border:1px solid rgba(62,207,142,.4)}
+.field input,.field select{width:100%;background:#0a2236;border:1.5px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:11px 13px;font-size:16px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--amber)}
+.field.missing input,.field.missing select{border-color:var(--amber);border-style:dashed}
+.field .sub{color:var(--muted2);font-size:12.5px;margin-top:5px}
+.money{position:relative}
+.money span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.money input{padding-left:42px;font-family:"IBM Plex Mono",monospace}
+.calc-btn{width:100%;margin-top:18px;padding:15px;font-size:17px;border-radius:14px}
+details.raw{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:#0a2236}
+details.raw summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14.5px;color:var(--muted);display:flex;align-items:center}
+details.raw pre{margin:0;padding:0 16px 16px;white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);max-height:300px;overflow:auto}
+/* result */
+#resultado{display:none}
+.hero-num{background:linear-gradient(150deg,#143650,#0d2a40);border:1px solid #2c5a7d;border-radius:18px;padding:20px;text-align:center;margin-bottom:14px}
+.hero-num small{display:block;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.hero-num .value{font-family:"IBM Plex Mono",monospace;font-size:clamp(34px,9vw,48px);font-weight:600;color:var(--amber2);line-height:1.15}
+.hero-num p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.rows{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;background:#0d2a40;font-size:15px}
+.row:nth-child(even){background:#102f45}
+.row .k{color:var(--muted)}
+.row .v{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;white-space:nowrap}
+.row .v.pos{color:var(--green)} .row .v.neg{color:var(--red)}
+.note{border-radius:16px;padding:15px 17px;margin-bottom:12px;font-size:15px;border:1px solid var(--line);background:#0d2a40}
+.note h3{margin:0 0 5px;font-size:16px;display:flex;align-items:center;gap:9px}
+.note p{margin:0;color:var(--muted)}
+.note .dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:var(--green)}
+.note.warn-note .dot{background:var(--amber)}
+.note.alert-note{border-color:rgba(255,138,122,.55);background:rgba(255,138,122,.08)}
+.note.alert-note .dot{background:var(--red)}
+.bars{margin-top:12px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:13.5px}
+.bar-row .lbl{color:var(--muted);font-weight:700}
+.bar-row .track{height:16px;background:#081b2a;border-radius:99px;overflow:hidden}
+.bar-row .fillb{height:100%;border-radius:99px;background:var(--amber)}
+.bar-row.poup .fillb{background:#4a7595}
+.bar-row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600}
+@media(max-width:480px){.bar-row{grid-template-columns:82px 1fr auto;font-size:12.5px}}
+.disclaimer{color:var(--muted2);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+.disclaimer strong{color:var(--muted)}
+footer{color:var(--muted2);font-size:13px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <p style="margin:0 0 14px"><a href="./" style="color:var(--amber);font-weight:700;text-decoration:none">← Voltar ao podcast</a> · <a href="calculadora.html" style="color:var(--amber);font-weight:700;text-decoration:none">🧮 Calculadora de rendimento</a></p>
+  <header class="top">
+    <div class="scan-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg>
+    </div>
+    <div>
+      <h1>Escanear <span class="amber">investimento</span><span class="beta">BETA</span></h1>
+      <p class="lede">Mande o print de uma oferta do banco e veja, em linguagem simples, quanto ela renderia de verdade — já com imposto, inflação e cobertura do FGC.</p>
+    </div>
+  </header>
+
+  <div class="privacy">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <p><strong>Sua imagem não sai do seu aparelho.</strong> A leitura acontece aqui no navegador e nada é guardado nem enviado. Mesmo assim, <span class="warn">não envie print com saldo, número de conta ou CPF</span> — só a tela da oferta.</p>
+  </div>
+
+  <section class="rates" aria-label="Taxas de referência">
+    <div class="rate"><small>Selic</small><b id="rateSelic">13,75% a.a.</b></div>
+    <div class="rate"><small>CDI</small><b id="rateCdi">≈13,65% a.a.</b></div>
+    <div class="rate"><small>Inflação (IPCA 12m)</small><b id="rateIpca">4,82%</b></div>
+    <div class="rate"><small>Poupança</small><b id="ratePoup">0,5%/mês + TR</b></div>
+    <p class="rates-date" id="ratesDate">Taxas de referência atualizadas em 13/12/2026. Elas mudam com o tempo — confira antes de decidir.</p>
+  </section>
+
+  <!-- PASSO 1 -->
+  <section class="step" id="passo1">
+    <div class="step-head"><span class="num">1</span><h2>Envie o print da oferta</h2></div>
+    <p class="hint">Vale foto ou captura de tela do app do banco mostrando tipo, taxa e prazo.</p>
+
+    <label class="drop" id="drop">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 3 3 4-4 4 4"/></svg>
+      <p class="big">Toque para escolher ou tirar uma foto</p>
+      <p class="small">ou arraste a imagem para cá</p>
+      <input type="file" id="file" accept="image/*">
+    </label>
+
+    <div class="preview" id="preview"><img id="previewImg" alt="Print enviado para leitura"></div>
+
+    <div class="progress" id="progress">
+      <div class="bar"><div class="fill" id="progressFill"></div></div>
+      <p id="progressText">Lendo o print…</p>
+    </div>
+    <div class="status" id="status" role="status"></div>
+
+    <div class="examples">
+      <span>Sem print agora? Teste com um exemplo:</span>
+      <button type="button" class="btn btn-ghost" id="ex1">CDB 110% do CDI</button>
+      <button type="button" class="btn btn-ghost" id="ex2">LCI 92% do CDI</button>
+    </div>
+  </section>
+
+  <!-- PASSO 2 -->
+  <section class="step" id="passo2">
+    <div class="step-head"><span class="num">2</span><h2>Confira o que foi lido</h2></div>
+    <p class="hint">A leitura pode errar. Confira cada campo com o print e corrija o que precisar — campo com borda tracejada não foi lido.</p>
+
+    <div class="grid">
+      <div class="field" data-field="tipo">
+        <label for="tipo">Tipo de investimento <span class="tag"></span></label>
+        <select id="tipo">
+          <option value="CDB">CDB</option>
+          <option value="LCI">LCI</option>
+          <option value="LCA">LCA</option>
+          <option value="Tesouro Selic">Tesouro Selic</option>
+          <option value="Poupança">Poupança</option>
+        </select>
+      </div>
+      <div class="field" data-field="banco">
+        <label for="banco">Banco emissor <span class="tag"></span></label>
+        <input id="banco" type="text" placeholder="Ex.: Banco Exemplo" autocomplete="off">
+      </div>
+      <div class="field" data-field="taxaTipo">
+        <label for="taxaTipo">Como a taxa é mostrada <span class="tag"></span></label>
+        <select id="taxaTipo">
+          <option value="cdi">% do CDI (ex.: 110% do CDI)</option>
+          <option value="prefixada">% ao ano fixa (prefixada)</option>
+          <option value="ipca">IPCA + % ao ano</option>
+          <option value="selic">Selic +/− % ao ano</option>
+        </select>
+      </div>
+      <div class="field" data-field="taxaValor">
+        <label for="taxaValor">Taxa da oferta (%) <span class="tag"></span></label>
+        <input id="taxaValor" type="number" inputmode="decimal" step="0.01" placeholder="Ex.: 110">
+        <p class="sub" id="taxaSub"></p>
+      </div>
+      <div class="field" data-field="liquidez">
+        <label for="liquidez">Liquidez (quando dá pra sacar) <span class="tag"></span></label>
+        <select id="liquidez">
+          <option value="vencimento">Só no vencimento</option>
+          <option value="diaria">Diária (qualquer dia útil)</option>
+          <option value="naosei">Não sei / não estava no print</option>
+        </select>
+      </div>
+      <div class="field" data-field="valorMinimo">
+        <label for="valorMinimo">Valor mínimo da oferta <span class="tag"></span></label>
+        <div class="money"><span>R$</span><input id="valorMinimo" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
+      </div>
+    </div>
+
+    <details class="raw">
+      <summary>Texto lido do print (para conferir a leitura)</summary>
+      <pre id="rawText">Nenhum print lido ainda.</pre>
+    </details>
+  </section>
+
+  <!-- PASSO 3 -->
+  <section class="step" id="passo3">
+    <div class="step-head"><span class="num">3</span><h2>Quanto você investiria?</h2></div>
+    <p class="hint">O prazo vem do vencimento lido no print, mas você pode mudar.</p>
+    <div class="grid">
+      <div class="field">
+        <label for="valor">Valor a investir</label>
+        <div class="money"><span>R$</span><input id="valor" type="number" inputmode="decimal" min="0" step="0.01" value="1000"></div>
+      </div>
+      <div class="field" data-field="prazoDias">
+        <label for="prazoDias">Prazo (dias) <span class="tag"></span></label>
+        <input id="prazoDias" type="number" inputmode="numeric" min="1" step="1" value="365">
+        <p class="sub" id="prazoSub"></p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-amber calc-btn" id="calcular">Calcular rendimento</button>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="step" id="resultado" aria-live="polite">
+    <div class="step-head"><span class="num">✓</span><h2>Resultado da simulação</h2></div>
+    <p class="hint" id="resumoOferta"></p>
+
+    <div class="hero-num">
+      <small>Você receberia no fim (líquido)</small>
+      <div class="value" id="rLiquido">—</div>
+      <p id="rLiquidoSub"></p>
+    </div>
+
+    <div class="rows">
+      <div class="row"><span class="k">Valor investido</span><span class="v" id="rInvestido">—</span></div>
+      <div class="row"><span class="k">Taxa usada na conta</span><span class="v" id="rTaxa">—</span></div>
+      <div class="row"><span class="k">Rendimento bruto (antes do imposto)</span><span class="v pos" id="rBruto">—</span></div>
+      <div class="row"><span class="k" id="rIrLabel">Imposto de Renda estimado</span><span class="v neg" id="rIr">—</span></div>
+      <div class="row"><span class="k">Ganho líquido (o que sobra pra você)</span><span class="v pos" id="rGanho">—</span></div>
+      <div class="row"><span class="k">Ganho real, acima da inflação</span><span class="v" id="rReal">—</span></div>
+    </div>
+
+    <div id="alertas"></div>
+
+    <div class="note" id="fgcNote">
+      <h3><span class="dot"></span><span id="fgcTitle">Cobertura do FGC</span></h3>
+      <p id="fgcText"></p>
+    </div>
+
+    <div class="note" id="liqNote">
+      <h3><span class="dot"></span>Liquidez, em palavras simples</h3>
+      <p id="liqText"></p>
+    </div>
+
+    <div class="note">
+      <h3><span class="dot"></span>Comparando com a poupança</h3>
+      <p id="poupText"></p>
+      <div class="bars">
+        <div class="bar-row"><span class="lbl" id="barLblOferta">Esta oferta</span><div class="track"><div class="fillb" id="barOferta"></div></div><span class="amt" id="barAmtOferta"></span></div>
+        <div class="bar-row poup"><span class="lbl">Poupança</span><div class="track"><div class="fillb" id="barPoup"></div></div><span class="amt" id="barAmtPoup"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer"><strong>Protótipo beta — confira todos os dados lidos antes de confiar no resultado.</strong>
+  Isto é uma simulação ilustrativa, com taxas de referência de 13/12/2026 que podem mudar. Não é recomendação de investimento.
+  O imposto é estimado pela tabela regressiva (22,5% até 180 dias; 20% até 360; 17,5% até 720; 15% acima disso) e incide só sobre o rendimento.
+  LCI, LCA e poupança são isentos de Imposto de Renda para pessoa física.</p>
+  <footer>Economia e Tecnologia, com Pedro e Vanessa · <a href="./" style="color:var(--amber)">podcast</a> · <a href="calculadora.html" style="color:var(--amber)">calculadora de rendimento</a> · <a href="links.html" style="color:var(--amber)">todos os links</a></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+// TAXAS DE REFERÊNCIA — a rotina diária do podcast atualiza SÓ este bloco
+// (valores e data) quando Selic/CDI/IPCA mudam. Fontes: Banco Central e IBGE.
+const TAXAS_REFERENCIA = {
+  selic: 13.75,        // % ao ano — meta da Selic (Copom, 09/12/2026)
+  cdi: 13.65,          // % ao ano — CDI aproximado
+  ipca12m: 4.82,       // % em 12 meses até novembro/2026 (IBGE)
+  poupancaMes: 0.5,    // % ao mês + TR (Selic acima de 8,5% ao ano)
+  atualizadoEm: "13/12/2026"
+};
+var SELIC=TAXAS_REFERENCIA.selic, CDI=TAXAS_REFERENCIA.cdi, IPCA=TAXAS_REFERENCIA.ipca12m, POUP_MES=TAXAS_REFERENCIA.poupancaMes;
+(function(){function p(v){return String(v.toFixed(2)).replace(".",",")}
+  var e;e=document.getElementById("rateSelic");if(e)e.textContent=p(SELIC)+"% a.a.";
+  e=document.getElementById("rateCdi");if(e)e.textContent="\u2248"+p(CDI)+"% a.a.";
+  e=document.getElementById("rateIpca");if(e)e.textContent=p(IPCA)+"%";
+  e=document.getElementById("ratePoup");if(e)e.textContent=String(POUP_MES).replace(".",",")+"%/m\u00eas + TR";
+  e=document.getElementById("ratesDate");if(e)e.textContent="Taxas de refer\u00eancia atualizadas em "+TAXAS_REFERENCIA.atualizadoEm+". Elas mudam com o tempo \u2014 confira antes de decidir.";})();
+var $=function(id){return document.getElementById(id)};
+var BRL=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+function fmt(v){return BRL.format(isFinite(v)?v:0)}
+function num(v){return parseFloat(String(v).replace(/\./g,"").replace(",","."))}
+
+/* ---------- estado dos campos lidos ---------- */
+var detected={};
+function markField(name,wasDetected){
+  var wrap=document.querySelector('[data-field="'+name+'"]');
+  if(!wrap)return;
+  var tag=wrap.querySelector(".tag");
+  wrap.classList.toggle("missing",!wasDetected);
+  if(tag){
+    tag.className="tag "+(wasDetected?"read":"miss");
+    tag.textContent=wasDetected?"lido do print":"não lido — confira";
+  }
+  detected[name]=wasDetected;
+}
+["tipo","banco","taxaTipo","taxaValor","liquidez","valorMinimo","prazoDias"].forEach(function(n){markField(n,false)});
+
+/* se a pessoa corrigir um campo, ele deixa de estar "não lido" */
+["tipo","banco","taxaTipo","taxaValor","liquidez","valorMinimo","prazoDias"].forEach(function(n){
+  $(n).addEventListener("input",function(){
+    var wrap=document.querySelector('[data-field="'+n+'"]');
+    if(wrap&&wrap.classList.contains("missing")&&$(n).value!==""){
+      wrap.classList.remove("missing");
+      var tag=wrap.querySelector(".tag");
+      if(tag){tag.className="tag read";tag.textContent="conferido por você"}
+    }
+    updateSubs();
+  });
+});
+
+/* ---------- parser do texto (OCR ou exemplo) ---------- */
+var BANCOS=["Nubank","Banco Inter","Inter","Itaú","Itau","Bradesco","Banco do Brasil","Santander","Caixa Econômica","Caixa",
+"BTG Pactual","BTG","XP Investimentos","XP","PicPay","C6 Bank","Banco Pan","Daycoval","BMG","Safra","Banco Original",
+"Neon","PagBank","Mercado Pago","Sofisa","Banco Master","Will Bank","Banco BV","BV","Sicoob","Sicredi","Banco Modal","Modal",
+"Banco Pine","Pine","Banco Fibra","Fibra","Banco ABC","ABC Brasil","Banco Topázio","Topázio","Banco Voiter","Voiter","Agibank","Banco Bari","Bari"];
+
+function parseOffer(raw){
+  var text=" "+raw.replace(/\s+/g," ")+" ";
+  var low=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  var out={};
+
+  /* tipo */
+  if(/\btesouro\s+selic\b/.test(low)) out.tipo="Tesouro Selic";
+  else if(/\bcdb\b/.test(low)) out.tipo="CDB";
+  else if(/\blci\b/.test(low)) out.tipo="LCI";
+  else if(/\blca\b/.test(low)) out.tipo="LCA";
+  else if(/poupanca/.test(low)) out.tipo="Poupança";
+  else if(/\btesouro\b/.test(low)) out.tipo="Tesouro Selic";
+
+  /* taxa */
+  var m;
+  if((m=low.match(/ipca\s*\+\s*(\d+(?:[.,]\d+)?)\s*%/))||(m=low.match(/(\d+(?:[.,]\d+)?)\s*%\s*\+\s*ipca/))){
+    out.taxaTipo="ipca"; out.taxaValor=num(m[1]);
+  }else if((m=low.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:do\s+)?cdi/))||(m=low.match(/cdi\s*(?:de\s*)?(\d+(?:[.,]\d+)?)\s*%/))){
+    out.taxaTipo="cdi"; out.taxaValor=num(m[1]);
+  }else if((m=low.match(/selic\s*([+\-])\s*(\d+(?:[.,]\d+)?)\s*%/))){
+    out.taxaTipo="selic"; out.taxaValor=(m[1]==="-"?-1:1)*num(m[2]);
+  }else if((m=low.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:a\.?\s?a\.?|ao ano|a\/a)/))){
+    out.taxaTipo="prefixada"; out.taxaValor=num(m[1]);
+  }else if(out.tipo==="Tesouro Selic"){
+    out.taxaTipo="selic"; out.taxaValor=-0.2; out.taxaPadrao=true;
+  }else if((m=low.match(/(\d+(?:[.,]\d+)?)\s*%/))){
+    /* % solto: assume % do CDI se for >40, senão prefixada — a pessoa confere */
+    var v=num(m[1]);
+    out.taxaTipo=v>40?"cdi":"prefixada"; out.taxaValor=v;
+  }
+
+  /* prazo / vencimento */
+  var hoje=new Date(); hoje.setHours(0,0,0,0);
+  if((m=low.match(/vencimento[^0-9]{0,20}(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))||
+     (m=low.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})/))){
+    var ano=m[3].length===2?2000+ +m[3]:+m[3];
+    var venc=new Date(ano,+m[2]-1,+m[1]);
+    var dias=Math.round((venc-hoje)/86400000);
+    if(dias>0&&dias<36500){out.prazoDias=dias; out.vencimento=venc}
+  }
+  if(!out.prazoDias){
+    if((m=low.match(/(\d+(?:[.,]\d+)?)\s*anos?\b/))) out.prazoDias=Math.round(num(m[1])*365);
+    else if((m=low.match(/(\d+)\s*meses\b/))) out.prazoDias=Math.round(+m[1]*365/12);
+    else if((m=low.match(/(\d+)\s*dias\b/))) out.prazoDias=+m[1];
+  }
+
+  /* valor mínimo */
+  if((m=low.match(/(?:minim[oa]|a partir de|aplicacao inicial|investimento inicial)[^r$0-9]{0,25}r?\$?\s*([\d.]+(?:,\d{2})?)/))){
+    out.valorMinimo=num(m[1]);
+  }
+
+  /* liquidez */
+  if(/liquidez\s+diaria|resgate\s+(?:a qualquer momento|diario|imediato)|saque\s+a qualquer momento|\bd\+[01]\b/.test(low)) out.liquidez="diaria";
+  else if(/liquidez\s+(?:no|apenas no|somente no)\s+vencimento|sem liquidez|resgate\s+(?:somente\s+)?no vencimento|no vencimento/.test(low)) out.liquidez="vencimento";
+
+  /* banco emissor */
+  if((m=text.match(/[Ee]missor\s*:?\s*([A-ZÀ-Ú][\wÀ-ú&.\- ]{2,40}?)(?=\s{2,}|[|•\n]|$)/))){
+    out.banco=m[1].trim().replace(/\s+(CDB|LCI|LCA)$/i,"");
+  }
+  if(!out.banco){
+    for(var i=0;i<BANCOS.length;i++){
+      var b=BANCOS[i];
+      var re=new RegExp("\\b"+b.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");
+      if(re.test(text)){out.banco=b;break}
+    }
+  }
+  return out;
+}
+
+function applyParsed(out,rawText){
+  $("rawText").textContent=rawText||"Nenhum texto lido.";
+  if(out.tipo){$("tipo").value=out.tipo;markField("tipo",true)}else markField("tipo",false);
+  if(out.banco){$("banco").value=out.banco;markField("banco",true)}else{$("banco").value="";markField("banco",false)}
+  if(out.taxaTipo){$("taxaTipo").value=out.taxaTipo;markField("taxaTipo",!out.taxaPadrao)}else markField("taxaTipo",false);
+  if(out.taxaValor!=null&&isFinite(out.taxaValor)){$("taxaValor").value=out.taxaValor;markField("taxaValor",!out.taxaPadrao)}else{$("taxaValor").value="";markField("taxaValor",false)}
+  if(out.liquidez){$("liquidez").value=out.liquidez;markField("liquidez",true)}else{$("liquidez").value="naosei";markField("liquidez",false)}
+  if(out.valorMinimo!=null&&isFinite(out.valorMinimo)){$("valorMinimo").value=out.valorMinimo;markField("valorMinimo",true)}else{$("valorMinimo").value="";markField("valorMinimo",false)}
+  if(out.prazoDias){$("prazoDias").value=out.prazoDias;markField("prazoDias",true)}else markField("prazoDias",false);
+  updateSubs();
+  var lidos=["tipo","taxaValor","prazoDias"].filter(function(k){return detected[k]}).length;
+  setStatus("ok","Leitura pronta ("+lidos+" de 3 dados principais encontrados). Confira os campos no passo 2 antes de calcular.");
+  $("passo2").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function setStatus(kind,msg){
+  var s=$("status"); s.className="status "+kind; s.textContent=msg;
+}
+
+/* ---------- exemplos ---------- */
+var EX1="CDB Banco Exemplo\n110% do CDI\nPrazo: 2 anos\nAplicação mínima: R$ 100,00\nLiquidez: no vencimento\nEmissor: Banco Exemplo";
+var EX2="LCI 92% do CDI\nPrazo de 180 dias\nAplicação mínima R$ 1.000,00\nLiquidez no vencimento\nEmissor: Banco Exemplo";
+$("ex1").addEventListener("click",function(){applyParsed(parseOffer(EX1),EX1)});
+$("ex2").addEventListener("click",function(){applyParsed(parseOffer(EX2),EX2)});
+
+/* ---------- upload + OCR ---------- */
+var drop=$("drop"), fileInput=$("file");
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f)handleFile(f);
+});
+fileInput.addEventListener("change",function(){
+  if(fileInput.files&&fileInput.files[0])handleFile(fileInput.files[0]);
+});
+
+function handleFile(file){
+  if(!/^image\//.test(file.type)){setStatus("err","Esse arquivo não é uma imagem. Envie um print ou foto da oferta.");return}
+  var url=URL.createObjectURL(file);
+  $("previewImg").src=url;
+  $("preview").style.display="block";
+  runOCR(file);
+}
+
+function runOCR(file){
+  if(typeof Tesseract==="undefined"){
+    setStatus("err","A leitura automática não carregou (sem internet?). Sem problema: preencha os campos do passo 2 na mão.");
+    return;
+  }
+  var prog=$("progress"),fill=$("progressFill"),txt=$("progressText");
+  prog.style.display="block"; fill.style.width="5%"; txt.textContent="Preparando a leitura…";
+  $("status").className="status";
+  Tesseract.recognize(file,"por+eng",{
+    logger:function(m){
+      if(m.status==="recognizing text"){
+        var p=Math.round((m.progress||0)*100);
+        fill.style.width=Math.max(5,p)+"%";
+        txt.textContent="Lendo o print… "+p+"%";
+      }else if(m.status){
+        txt.textContent="Preparando a leitura…";
+      }
+    }
+  }).then(function(res){
+    prog.style.display="none";
+    var text=(res&&res.data&&res.data.text)||"";
+    if(!text.trim()){
+      setStatus("err","Não consegui ler texto nesse print. Tente uma imagem mais nítida ou preencha os campos na mão no passo 2.");
+      $("rawText").textContent="(nenhum texto reconhecido)";
+      return;
+    }
+    applyParsed(parseOffer(text),text);
+  }).catch(function(){
+    prog.style.display="none";
+    setStatus("err","A leitura automática falhou neste aparelho. Preencha os campos do passo 2 na mão — o cálculo funciona do mesmo jeito.");
+  });
+}
+
+/* ---------- textos auxiliares ---------- */
+function taxaAnual(){
+  var tipo=$("tipo").value, tt=$("taxaTipo").value, tv=parseFloat($("taxaValor").value);
+  if(tipo==="Poupança")return Math.pow(1+POUP_MES/100,12)-1;
+  if(!isFinite(tv))return NaN;
+  if(tt==="cdi")return (CDI*tv/100)/100;
+  if(tt==="prefixada")return tv/100;
+  if(tt==="ipca")return (1+IPCA/100)*(1+tv/100)-1;
+  if(tt==="selic")return (SELIC+tv)/100;
+  return NaN;
+}
+function updateSubs(){
+  var r=taxaAnual();
+  $("taxaSub").textContent=isFinite(r)
+    ?"Com as taxas de referência, isso equivale a ≈ "+(r*100).toFixed(2).replace(".",",")+"% ao ano."
+    :"Informe a taxa para ver o equivalente ao ano.";
+  var d=parseInt($("prazoDias").value,10);
+  $("prazoSub").textContent=isFinite(d)&&d>0
+    ?"≈ "+(d/30.44).toFixed(1).replace(".",",")+" meses · "+(d/365).toFixed(2).replace(".",",")+" anos"
+    :"";
+}
+["tipo","taxaTipo","taxaValor","prazoDias"].forEach(function(id){$(id).addEventListener("input",updateSubs)});
+updateSubs();
+
+/* ---------- cálculo ---------- */
+function aliquotaIR(tipo,dias){
+  if(tipo==="LCI"||tipo==="LCA"||tipo==="Poupança")return 0;
+  if(dias<=180)return 22.5;
+  if(dias<=360)return 20;
+  if(dias<=720)return 17.5;
+  return 15;
+}
+
+$("calcular").addEventListener("click",function(){
+  var tipo=$("tipo").value, banco=$("banco").value.trim(),
+      liquidez=$("liquidez").value,
+      minimo=parseFloat($("valorMinimo").value),
+      valor=parseFloat($("valor").value),
+      dias=parseInt($("prazoDias").value,10),
+      r=taxaAnual();
+
+  if(!isFinite(valor)||valor<=0){setStatus("err","Informe um valor a investir maior que zero.");$("valor").focus();return}
+  if(!isFinite(dias)||dias<=0){setStatus("err","Informe o prazo em dias.");$("prazoDias").focus();return}
+  if(!isFinite(r)){setStatus("err","Informe a taxa da oferta no passo 2 para calcular.");$("taxaValor").focus();return}
+
+  var anos=dias/365;
+  var brutoFinal=valor*Math.pow(1+r,anos);
+  var jurosBruto=brutoFinal-valor;
+  var aliq=aliquotaIR(tipo,dias);
+  var ir=jurosBruto*aliq/100;
+  var liquido=brutoFinal-ir;
+  var ganho=liquido-valor;
+  var inflFator=Math.pow(1+IPCA/100,anos);
+  var ganhoReal=liquido/inflFator-valor;
+  var realPct=(liquido/valor/inflFator-1)*100;
+
+  var poupRate=Math.pow(1+POUP_MES/100,12)-1;
+  var poupFinal=valor*Math.pow(1+poupRate,anos);
+  var diff=liquido-poupFinal;
+
+  $("resumoOferta").textContent=tipo+(banco?" · "+banco:"")+" · "+fmt(valor)+" por "+dias+" dias";
+  $("rLiquido").textContent=fmt(liquido);
+  $("rLiquidoSub").textContent="Você colocou "+fmt(valor)+" e ganharia "+fmt(ganho)+" líquidos em "+dias+" dias.";
+  $("rInvestido").textContent=fmt(valor);
+  $("rTaxa").textContent="≈ "+(r*100).toFixed(2).replace(".",",")+"% a.a.";
+  $("rBruto").textContent="+"+fmt(jurosBruto);
+  $("rIrLabel").textContent=aliq===0
+    ?"Imposto de Renda (isento neste tipo)"
+    :"Imposto de Renda estimado ("+String(aliq).replace(".",",")+"% sobre o rendimento)";
+  $("rIr").textContent=aliq===0?fmt(0):"−"+fmt(ir);
+  $("rGanho").textContent="+"+fmt(ganho);
+  var rReal=$("rReal");
+  rReal.textContent=(ganhoReal>=0?"+":"−")+fmt(Math.abs(ganhoReal))+" ("+(realPct>=0?"+":"")+realPct.toFixed(2).replace(".",",")+"%)";
+  rReal.className="v "+(ganhoReal>=0?"pos":"neg");
+
+  /* alertas */
+  var alertas="";
+  if(isFinite(minimo)&&minimo>0&&valor<minimo){
+    alertas+='<div class="note warn-note"><h3><span class="dot"></span>Abaixo do valor mínimo</h3><p>Esta oferta pede no mínimo '+fmt(minimo)+'. Com '+fmt(valor)+' você não conseguiria aplicar nela.</p></div>';
+  }
+  if(ganhoReal<0){
+    alertas+='<div class="note warn-note"><h3><span class="dot"></span>Perde para a inflação</h3><p>Mesmo rendendo, o ganho não acompanha a inflação de '+String(IPCA).replace(".",",")+'% ao ano: na prática, seu dinheiro compraria menos no fim do prazo.</p></div>';
+  }
+  $("alertas").innerHTML=alertas;
+
+  /* FGC */
+  var fgc=$("fgcNote"), fgcTitle=$("fgcTitle"), fgcText=$("fgcText");
+  fgc.className="note";
+  if(tipo==="Tesouro Selic"){
+    fgcTitle.textContent="Garantia do governo federal";
+    fgcText.textContent="Tesouro Selic não tem FGC porque a garantia é do próprio governo federal, que emite o título. É considerado o investimento mais seguro do país.";
+  }else{
+    fgcTitle.textContent="Cobertura do FGC: sim";
+    var base="Se o banco quebrar, o FGC (Fundo Garantidor de Créditos) devolve até R$ 250 mil por CPF, por instituição — incluindo o rendimento — com teto global de R$ 1 milhão a cada 4 anos.";
+    if(valor>250000){
+      fgc.className="note alert-note";
+      fgcText.textContent=base+" Atenção: com "+fmt(valor)+" neste banco, "+fmt(valor-250000)+" ficariam acima do limite coberto. Vale dividir entre instituições diferentes.";
+    }else{
+      fgcText.textContent=base+" Com "+fmt(valor)+", você estaria dentro do limite coberto"+(banco?" no "+banco:"")+".";
+    }
+  }
+
+  /* liquidez */
+  var liqText=$("liqText");
+  if(liquidez==="diaria"){
+    liqText.textContent="Liquidez diária: dá para resgatar em qualquer dia útil e o dinheiro cai na conta. Bom para reserva de emergência — mas lembre que resgatar antes de 30 dias pode ter IOF, e o imposto é maior nos primeiros meses.";
+  }else if(liquidez==="vencimento"){
+    liqText.textContent="Liquidez só no vencimento: o dinheiro fica preso até o fim do prazo ("+dias+" dias). Se precisar antes, pode não conseguir sacar ou perder rendimento. Não use dinheiro de emergência aqui.";
+  }else{
+    liqText.textContent="Não deu para ler a liquidez no print. Confira no app do banco: se for diária, dá para sacar em dia útil; se for só no vencimento, o dinheiro fica preso até o fim do prazo.";
+  }
+
+  /* poupança */
+  $("poupText").textContent=diff>=0
+    ?"Na poupança, os mesmos "+fmt(valor)+" virariam "+fmt(poupFinal)+" no mesmo prazo. Esta oferta renderia "+fmt(diff)+" a mais, já descontado o imposto."
+    :"Na poupança, os mesmos "+fmt(valor)+" virariam "+fmt(poupFinal)+" no mesmo prazo — "+fmt(-diff)+" a mais que esta oferta. Confira a taxa lida: pode ter erro de leitura.";
+  $("barLblOferta").textContent=tipo;
+  var maxBar=Math.max(liquido,poupFinal);
+  $("barOferta").style.width=(liquido/maxBar*100)+"%";
+  $("barPoup").style.width=(poupFinal/maxBar*100)+"%";
+  $("barAmtOferta").textContent=fmt(liquido);
+  $("barAmtPoup").textContent=fmt(poupFinal);
+
+  var res=$("resultado");
+  res.style.display="block";
+  res.scrollIntoView({behavior:"smooth",block:"start"});
+});
+})();
+</script>
+</body>
+</html>
