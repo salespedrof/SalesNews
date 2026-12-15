@@ -6,16 +6,13 @@ Episódio novo todo dia, por volta das 8h (horário de São Paulo). Aos sábados
 
 - Site: https://salespedrof.github.io/SalesNews/
 - Spotify: https://open.spotify.com/show/3H730WBlItICt9BkjTRq2L
-- TikTok (vídeos curtos diários): https://www.tiktok.com/@economizando.temp1
-- YouTube (Shorts diários): https://www.youtube.com/@economizandotempo1
-- Instagram (Reels diários): https://www.instagram.com/economizandotempo1
-- Todos os links: https://salespedrof.github.io/SalesNews/links.html
 - Feed RSS para assinar em qualquer app de podcast: https://muse.ai/podcasts/feed/1145462951988243/4ba12b33-af64-49fb-8831-0ed288c24c7c
 
 Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste repositório ficam o site e a lista de episódios, atualizados diariamente.
 
 ## Episódios
 
+- Episódio 7 — 15 de dezembro de 2026 — Ata do Copom, supersalários no Congresso e a casa que fala português — 1 h 4 min 35 s — https://open.spotify.com/episode/5VzhBwUqcXT3vUMNx02DxO
 - Episódio 6 — 14 de dezembro de 2026 — Supersalários no Congresso, Focus e a semana decisiva — 1 h 3 min 21 s — https://open.spotify.com/episode/3edRmYB1SisVeNaoLoCfl2
 - Episódio 5 — 13 de dezembro de 2026 — Resumo da semana: pacote fiscal aprovado, juros altos e o tombo dos chips — 1 h 7 min 3 s — https://open.spotify.com/episode/4exVk1cBSpELZDPiiAviL5
 - Episódio 4 — 12 de dezembro de 2026 — Especial de sábado: renda fixa do zero e CDB — 1 h 2 min 30 s — https://open.spotify.com/episode/7yNJ9HT83RLQBg44cGsWif

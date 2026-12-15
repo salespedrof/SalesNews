@@ -159,9 +159,6 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
         <a class="btn btn-spotify" href="https://open.spotify.com/show/3H730WBlItICt9BkjTRq2L" target="_blank" rel="noopener">Abrir o programa no Spotify</a>
         <a class="btn btn-calc" href="calculadora.html">🧮 Calculadora de rendimento</a>
         <a class="btn btn-calc" href="calculadora.html#escanear">📸 Escanear investimento</a>
-        <a class="btn btn-ghost" href="https://www.tiktok.com/@economizando.temp1" target="_blank" rel="noopener">🎬 TikTok @economizando.temp1</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@economizandotempo1" target="_blank" rel="noopener">▶️ YouTube @economizandotempo1</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/economizandotempo1" target="_blank" rel="noopener">📷 Instagram @economizandotempo1</a>
       </div>
     </div>
   </div>
@@ -220,7 +217,6 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
 
   <footer>
     <p><strong>Economia e Tecnologia</strong> — com Pedro e Vanessa. Episódio novo todo dia, por volta das 8h.</p>
-    <p>Vídeos curtos todo dia: <a href="https://www.tiktok.com/@economizando.temp1" target="_blank" rel="noopener">TikTok @economizando.temp1</a> · <a href="https://www.youtube.com/@economizandotempo1" target="_blank" rel="noopener">YouTube @economizandotempo1</a> · <a href="https://www.instagram.com/economizandotempo1" target="_blank" rel="noopener">Instagram @economizandotempo1</a></p>
   </footer>
 </main>
 
@@ -228,20 +224,20 @@ footer{padding:44px 0 20px;color:var(--muted);font-size:.92rem;border-top:1px so
   <div class="mini-inner">
     <img class="mini-cover" id="miniCover" width="56" height="56" alt="">
     <div class="mini-info">
-      <p class="mini-title" id="miniTitle">Episódio 6 — Supersalários no Congresso, Focus e a semana decisiva</p>
+      <p class="mini-title" id="miniTitle">Episódio 7 — Ata do Copom, supersalários no Congresso e a casa que fala português</p>
       <p class="mini-status" id="miniStatus">Pausado</p>
     </div>
     <div class="mini-controls">
-      <span class="mini-time" title="Tempo já ouvido / tempo total do episódio"><span id="miniElapsed">0:00</span><span class="mini-time-sep"> / </span><span class="mini-total" id="miniTotal">1:03:21</span></span>
-      <button type="button" class="mini-seek" id="miniBack" aria-label="Voltar 15 segundos no episódio 6">-15s</button>
-      <button type="button" class="mini-play" id="miniPlay" aria-label="Tocar o episódio 6 no player do Spotify">▶</button>
-      <button type="button" class="mini-seek" id="miniForward" aria-label="Avançar 15 segundos no episódio 6">+15s</button>
-      <span class="mini-time mini-remaining" id="miniRemaining" title="Tempo que falta para o episódio acabar">-1:03:21</span>
+      <span class="mini-time" title="Tempo já ouvido / tempo total do episódio"><span id="miniElapsed">0:00</span><span class="mini-time-sep"> / </span><span class="mini-total" id="miniTotal">1:04:35</span></span>
+      <button type="button" class="mini-seek" id="miniBack" aria-label="Voltar 15 segundos no episódio 7">-15s</button>
+      <button type="button" class="mini-play" id="miniPlay" aria-label="Tocar o episódio 7 no player do Spotify">▶</button>
+      <button type="button" class="mini-seek" id="miniForward" aria-label="Avançar 15 segundos no episódio 7">+15s</button>
+      <span class="mini-time mini-remaining" id="miniRemaining" title="Tempo que falta para o episódio acabar">-1:04:35</span>
       <div class="mini-speed-wrap">
         <button type="button" class="mini-speed" id="miniSpeed" aria-haspopup="true" aria-expanded="false" aria-label="Velocidade de reprodução: 1x">1x</button>
         <div class="speed-pop" id="speedPop" hidden>
           <p>O player embutido do Spotify não permite mudar a velocidade aqui no site. Para ouvir mais rápido ou mais devagar, abra o episódio no Spotify e mude a velocidade por lá.</p>
-          <a id="speedSpotifyLink" href="https://open.spotify.com/episode/3edRmYB1SisVeNaoLoCfl2" target="_blank" rel="noopener">Abrir no Spotify para mudar a velocidade ↗</a>
+          <a id="speedSpotifyLink" href="https://open.spotify.com/episode/5VzhBwUqcXT3vUMNx02DxO" target="_blank" rel="noopener">Abrir no Spotify para mudar a velocidade ↗</a>
         </div>
       </div>
     </div>
@@ -254,6 +250,21 @@ var SHOW_URL = "https://open.spotify.com/show/3H730WBlItICt9BkjTRq2L";
 /* Programa público no Spotify: cada cartão traz o player embutido do
    Spotify daquele episódio. Nenhum áudio fica hospedado no site. */
 var episodes = [
+  {
+    num: 7, date: "15 de dezembro de 2026", duration: "1 h 4 min 35 s",
+    title: "Ata do Copom, supersalários no Congresso e a casa que fala português",
+    topics: [
+      ["Boletim Focus", "Pedro e Vanessa explicam, em linguagem simples para iniciantes, a inflação esperada subindo pela quarta semana seguida"],
+      ["Ata do Copom", "o que o mercado procura no documento do Banco Central sobre os próximos passos dos juros"],
+      ["Supersalários", "o projeto enviado ao Congresso e o que pode ficar fora do teto"],
+      ["Bolsa e chips", "a queda do Ibovespa e das empresas de chips lá fora"],
+      ["G20 em Miami", "a cúpula de líderes e as reuniões do Brasil"],
+      ["São Paulo", "a tarifa de ônibus da cidade em debate"],
+      ["Casa que fala português", "a chegada do Gemini for Home ao Brasil, aos poucos"],
+      ["O que vem por aí", "o quadro com as expectativas para os próximos dias"]
+    ],
+    embed: "https://open.spotify.com/embed/episode/5VzhBwUqcXT3vUMNx02DxO"
+  },
   {
     num: 6, date: "14 de dezembro de 2026", duration: "1 h 3 min 21 s",
     title: "Supersalários no Congresso, Focus e a semana decisiva",
