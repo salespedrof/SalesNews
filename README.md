@@ -12,6 +12,7 @@ Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste reposit
 
 ## Episódios
 
+- Episódio 8 — 16 de dezembro de 2026 — Escala 5x2 começa hoje, juros altos por mais tempo e Brasil fora do texto do G20 — 1 h 4 min 30 s — https://open.spotify.com/episode/4BKBcHIIPmMZaEKSVUYcQN
 - Episódio 7 — 15 de dezembro de 2026 — Ata do Copom, supersalários no Congresso e a casa que fala português — 1 h 4 min 35 s — https://open.spotify.com/episode/5VzhBwUqcXT3vUMNx02DxO
 - Episódio 6 — 14 de dezembro de 2026 — Supersalários no Congresso, Focus e a semana decisiva — 1 h 3 min 21 s — https://open.spotify.com/episode/3edRmYB1SisVeNaoLoCfl2
 - Episódio 5 — 13 de dezembro de 2026 — Resumo da semana: pacote fiscal aprovado, juros altos e o tombo dos chips — 1 h 7 min 3 s — https://open.spotify.com/episode/4exVk1cBSpELZDPiiAviL5
