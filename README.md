@@ -12,6 +12,7 @@ Os episódios ficam no Spotify e são ouvidos pelo player do site. Neste reposit
 
 ## Episódios
 
+- Episódio 10 — 18 de dezembro de 2026 — Orçamento aprovado, Banco Central corta o crescimento e chips disparam de novo — 1 h 5 min 21 s — https://open.spotify.com/episode/3lLqx0sM1n0AxwckAMYf4b
 - Episódio 9 — 17 de dezembro de 2026 — Dia de decisões em Brasília, pacote fiscal vira lei e chips disparam lá fora — 1 h 5 min 24 s — https://open.spotify.com/episode/52GzCiiDkDo76sSuRLy2Gu
 - Episódio 8 — 16 de dezembro de 2026 — Escala 5x2 começa hoje, juros altos por mais tempo e Brasil fora do texto do G20 — 1 h 4 min 30 s — https://open.spotify.com/episode/4BKBcHIIPmMZaEKSVUYcQN
 - Episódio 7 — 15 de dezembro de 2026 — Ata do Copom, supersalários no Congresso e a casa que fala português — 1 h 4 min 35 s — https://open.spotify.com/episode/5VzhBwUqcXT3vUMNx02DxO
